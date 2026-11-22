@@ -35,13 +35,42 @@ Integrasi PHP dengan MySQL belum termasuk ruang lingkup P10.
 | Program studi | `prodi` | Select | `prodi` |
 | Pesan | `pesan` | Textarea | `pesan` |
 
-NIM, nama mahasiswa, dan data profil lain bukan bagian dari data formulir Kontak.
+NIM, nama mahasiswa, dan data profil lain bukan bagian dari data formulir Kontak. Ada perbedaan antara keterangan modul dan baseline P9: modul menyebut pilihan prodi SI/TI, sedangkan formulir P9 juga menyediakan BD. Semua kode prodi itu terdiri dari dua karakter, jadi tetap tertampung pada `VARCHAR(2)`.
+
+## Rancangan basis data
+
+- Basis data: `db_pwd_2611500005`
+- Tabel: `tbl_kontak_2611500005`
+- Kunci utama: `id INT PRIMARY KEY AUTO_INCREMENT`
+
+| Kolom | Tipe data | Keterangan |
+| --- | --- | --- |
+| `id` | `INT` | Primary key dan auto increment |
+| `nama` | `VARCHAR(50)` | Nama lengkap |
+| `email` | `VARCHAR(255)` | Alamat email |
+| `semester` | `TINYINT` | Nomor semester |
+| `tanggal` | `DATE` | Tanggal kunjungan |
+| `jenis_pesan` | `VARCHAR(20)` | Pertanyaan atau saran |
+| `minat` | `VARCHAR(50)` | Satu/dua pilihan, misalnya `HTML, CSS` |
+| `prodi` | `VARCHAR(2)` | Kode SI, BD, atau TI dari formulir P9 |
+| `pesan` | `VARCHAR(300)` | Isi pesan |
+
+`db_pwd_2611500005.sql` berisi perintah `CREATE DATABASE`, `CREATE TABLE`, dan satu `INSERT` contoh dari modul (Andi). Record tersebut adalah data kontak contoh, bukan data profil Enrico. Berkas dibuat sebagai SQL yang bisa diimpor ulang; berkas ini belum dihasilkan melalui fasilitas Export phpMyAdmin.
+
+## Menjalankan dan mengimpor
+
+Untuk membuka halaman dari folder proyek, jalankan `php -S 127.0.0.1:8010 -t pertemuan-10` pada root repository, lalu buka `http://127.0.0.1:8010/`. Akhiri server dengan Ctrl+C.
+
+Setelah MySQL/phpMyAdmin tersedia, impor `db_pwd_2611500005.sql` melalui menu Import. Periksa tabel dengan `DESCRIBE tbl_kontak_2611500005;` dan record melalui tab Browse. Untuk memenuhi langkah ekspor modul, pilih database `db_pwd_2611500005`, gunakan Export method Quick dan format SQL, lalu simpan hasilnya di folder ini.
 
 ## Status
 
 - [x] Menyalin baseline P9 ke P10 dan menyesuaikan identitas profil.
 - [x] Mengidentifikasi delapan data formulir Kontak.
-- [ ] Membuat dan memeriksa basis data serta tabel melalui MySQL/phpMyAdmin.
-- [ ] Memasukkan dan memeriksa data awal melalui MySQL/phpMyAdmin.
-- [ ] Mengekspor dan memeriksa berkas SQL dari phpMyAdmin.
+- [x] Merancang sembilan kolom dan menyiapkan berkas SQL berisi skema serta satu record contoh.
+- [ ] Mengimpor SQL ke MySQL dan memeriksa tabel melalui phpMyAdmin (`DESCRIBE`/Structure).
+- [ ] Memeriksa record di phpMyAdmin (Browse).
+- [ ] Mengekspor dari phpMyAdmin (Quick, SQL) dan membandingkan hasil ekspor.
+
+Pemeriksaan terakhir belum dilakukan karena Laragon tidak menampilkan jendela setelah dicoba dijalankan, dan tidak ada layanan Apache/MySQL yang aktif pada port lokal saat diperiksa. SQL yang disertakan sudah diperiksa isinya, tetapi keberhasilan impor/ekspor pada server MySQL belum terverifikasi.
 
