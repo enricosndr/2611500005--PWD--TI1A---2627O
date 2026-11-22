@@ -9,7 +9,7 @@
 
 ## Tujuan
 
-P10 melanjutkan aplikasi formulir Kontak dari P9. Pekerjaan ini menganalisis delapan data formulir, merancang satu tabel MySQL dengan sembilan kolom, menyiapkan data awal, dan menyertakan berkas SQL yang dapat digunakan untuk membuat ulang basis data.
+P10 melanjutkan aplikasi formulir Kontak dari P9. Pekerjaan ini menganalisis delapan data formulir, merancang satu tabel MySQL dengan sembilan kolom, menyiapkan data awal, dan menyertakan hasil ekspor SQL untuk membuat ulang struktur serta data tabel.
 
 Integrasi PHP dengan MySQL belum termasuk ruang lingkup P10.
 
@@ -17,10 +17,12 @@ Integrasi PHP dengan MySQL belum termasuk ruang lingkup P10.
 
 - `index.php`, `fungsi.php`, `script.js`, `style.css`, dan direktori `img/` disalin dari `pertemuan-09/`.
 - `img/foto-profil.jpg` memakai foto yang sama dengan proyek P9.
-- Profil disesuaikan menjadi Enrico Sandra, NIM 2611500005, dan program studi TI. IPK ditampilkan sebagai belum tersedia karena nilainya tidak ada di data proyek.
+- Profil disesuaikan menjadi Enrico Sandra, NIM 2611500005, dan program studi TI sesuai kelompok TI1A. Semester 1 mengikuti tahun ajaran 2026/2027 Gasal; IPK ditampilkan sebagai belum tersedia karena nilainya tidak ada di data proyek.
 - PHP CLI 8.3.33 tersedia. `php -l` menyatakan `index.php` dan `fungsi.php` tidak memiliki kesalahan sintaks.
 - Aplikasi merespons HTTP 200 melalui PHP development server pada `127.0.0.1:8010`; foto profil juga merespons HTTP 200.
-- Apache, MySQL, dan phpMyAdmin tidak berjalan/tersedia pada lingkungan lokal saat pemeriksaan. Karena itu, pemeriksaan struktur dan data melalui phpMyAdmin belum dapat dilakukan.
+- MySQL 8.4.3 yang dibundel dengan Laragon dijalankan lokal pada port 3306. phpMyAdmin 5.2.3 dibuka sementara melalui PHP development server pada `127.0.0.1:8011` karena jendela Laragon tidak muncul.
+- `DESCRIBE tbl_kontak_2611500005` menunjukkan sembilan kolom, termasuk `id` sebagai primary key auto increment. Tab Browse menampilkan satu record contoh dengan `id` otomatis bernilai 1.
+- Database diekspor dari phpMyAdmin dengan metode Quick dan format SQL. Berkas hasil unduhannya disalin sebagai `db_pwd_2611500005.sql`.
 
 ## Data formulir Kontak
 
@@ -55,22 +57,20 @@ NIM, nama mahasiswa, dan data profil lain bukan bagian dari data formulir Kontak
 | `prodi` | `VARCHAR(2)` | Kode SI, BD, atau TI dari formulir P9 |
 | `pesan` | `VARCHAR(300)` | Isi pesan |
 
-`db_pwd_2611500005.sql` berisi perintah `CREATE DATABASE`, `CREATE TABLE`, dan satu `INSERT` contoh dari modul (Andi). Record tersebut adalah data kontak contoh, bukan data profil Enrico. Berkas dibuat sebagai SQL yang bisa diimpor ulang; berkas ini belum dihasilkan melalui fasilitas Export phpMyAdmin.
+`db_pwd_2611500005.sql` adalah hasil Export Quick/SQL dari phpMyAdmin. Isinya mencakup `CREATE TABLE`, primary key, pengaturan `AUTO_INCREMENT`, dan satu `INSERT` contoh dari modul (Andi). Record tersebut adalah data kontak contoh, bukan data profil Enrico. Untuk impor ulang, buat/pilih database `db_pwd_2611500005` terlebih dahulu, lalu gunakan menu Import pada database itu.
 
 ## Menjalankan dan mengimpor
 
-Untuk membuka halaman dari folder proyek, jalankan `php -S 127.0.0.1:8010 -t pertemuan-10` pada root repository, lalu buka `http://127.0.0.1:8010/`. Akhiri server dengan Ctrl+C.
+Untuk membuka halaman dari folder proyek, jalankan `php -S 127.0.0.1:8010 -t pertemuan-10` pada root repository, lalu buka `http://127.0.0.1:8010/`. Akhiri server dengan Ctrl+C. Pada pemeriksaan P10, phpMyAdmin dilayani sementara di `http://127.0.0.1:8011/` dan terhubung ke MySQL 8.4.3 lokal.
 
-Setelah MySQL/phpMyAdmin tersedia, impor `db_pwd_2611500005.sql` melalui menu Import. Periksa tabel dengan `DESCRIBE tbl_kontak_2611500005;` dan record melalui tab Browse. Untuk memenuhi langkah ekspor modul, pilih database `db_pwd_2611500005`, gunakan Export method Quick dan format SQL, lalu simpan hasilnya di folder ini.
+Untuk mengulang pemeriksaan database, jalankan MySQL dan phpMyAdmin melalui Laragon, buat/pilih `db_pwd_2611500005`, lalu impor berkas SQL. Periksa tabel dengan `DESCRIBE tbl_kontak_2611500005;` dan record melalui tab Browse. Untuk ekspor ulang, pilih database `db_pwd_2611500005`, gunakan Export method Quick dan format SQL, lalu simpan hasilnya di folder ini.
 
 ## Status
 
 - [x] Menyalin baseline P9 ke P10 dan menyesuaikan identitas profil.
 - [x] Mengidentifikasi delapan data formulir Kontak.
 - [x] Merancang sembilan kolom dan menyiapkan berkas SQL berisi skema serta satu record contoh.
-- [ ] Mengimpor SQL ke MySQL dan memeriksa tabel melalui phpMyAdmin (`DESCRIBE`/Structure).
-- [ ] Memeriksa record di phpMyAdmin (Browse).
-- [ ] Mengekspor dari phpMyAdmin (Quick, SQL) dan membandingkan hasil ekspor.
-
-Pemeriksaan terakhir belum dilakukan karena Laragon tidak menampilkan jendela setelah dicoba dijalankan, dan tidak ada layanan Apache/MySQL yang aktif pada port lokal saat diperiksa. SQL yang disertakan sudah diperiksa isinya, tetapi keberhasilan impor/ekspor pada server MySQL belum terverifikasi.
+- [x] Membuat database dan tabel MySQL, lalu memeriksa sembilan kolom melalui `DESCRIBE` dan Structure.
+- [x] Memasukkan satu data awal, lalu memeriksa nilai dan `id` melalui SELECT dan Browse.
+- [x] Mengekspor database dari phpMyAdmin dengan Quick/SQL dan memeriksa isi berkas `CREATE TABLE` serta `INSERT`.
 
