@@ -19,8 +19,8 @@ Integrasi PHP dengan MySQL belum termasuk ruang lingkup P10.
 - `img/foto-profil.jpg` memakai foto yang sama dengan proyek P9.
 - Profil disesuaikan menjadi Enrico Sandra, NIM 2611500005, dan program studi TI sesuai kelompok TI1A. Semester 1 mengikuti tahun ajaran 2026/2027 Gasal; IPK ditampilkan sebagai belum tersedia karena nilainya tidak ada di data proyek.
 - PHP CLI 8.3.33 tersedia. `php -l` menyatakan `index.php` dan `fungsi.php` tidak memiliki kesalahan sintaks.
-- Aplikasi merespons HTTP 200 melalui PHP development server pada `127.0.0.1:8010`; foto profil juga merespons HTTP 200.
-- MySQL 8.4.3 yang dibundel dengan Laragon dijalankan lokal pada port 3306. phpMyAdmin 5.2.3 dibuka sementara melalui PHP development server pada `127.0.0.1:8011` karena jendela Laragon tidak muncul.
+- Aplikasi P10 sudah diperiksa melalui Laragon dan Google Chrome pada 2026-11-29. Apache 2.4.68, PHP 8.3.33, dan MySQL 8.4.3 berjalan; halaman profil dan foto tampil.
+- phpMyAdmin 5.2.3 dibuka melalui Laragon di `http://localhost/phpmyadmin`. Database `db_pwd_2611500005` memiliki tabel `tbl_kontak_2611500005` dan satu data contoh; hasilnya cocok dengan berkas ekspor SQL.
 - `DESCRIBE tbl_kontak_2611500005` menunjukkan sembilan kolom, termasuk `id` sebagai primary key auto increment. Tab Browse menampilkan satu record contoh dengan `id` otomatis bernilai 1.
 - Database diekspor dari phpMyAdmin dengan metode Quick dan format SQL. Berkas hasil unduhannya disalin sebagai `db_pwd_2611500005.sql`.
 
@@ -61,7 +61,7 @@ NIM, nama mahasiswa, dan data profil lain bukan bagian dari data formulir Kontak
 
 ## Menjalankan dan mengimpor
 
-Untuk membuka halaman dari folder proyek, jalankan `php -S 127.0.0.1:8010 -t pertemuan-10` pada root repository, lalu buka `http://127.0.0.1:8010/`. Akhiri server dengan Ctrl+C. Pada pemeriksaan P10, phpMyAdmin dilayani sementara di `http://127.0.0.1:8011/` dan terhubung ke MySQL 8.4.3 lokal.
+Untuk menjalankan P10 dengan Laragon, pastikan Apache dan MySQL aktif, lalu buka `http://localhost/PWD/2627o/ti1a/2611500005%20-%20PWD-%20TI1A%20-%202627O/pertemuan-10/`. phpMyAdmin tersedia di `http://localhost/phpmyadmin`. Alternatif pemeriksaan tanpa Laragon adalah menjalankan `php -S 127.0.0.1:8010 -t pertemuan-10` pada root repository, lalu membuka `http://127.0.0.1:8010/` dan menghentikan server dengan Ctrl+C.
 
 Untuk mengulang pemeriksaan database, jalankan MySQL dan phpMyAdmin melalui Laragon, buat/pilih `db_pwd_2611500005`, lalu impor berkas SQL. Periksa tabel dengan `DESCRIBE tbl_kontak_2611500005;` dan record melalui tab Browse. Untuk ekspor ulang, pilih database `db_pwd_2611500005`, gunakan Export method Quick dan format SQL, lalu simpan hasilnya di folder ini.
 
