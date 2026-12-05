@@ -12,96 +12,100 @@ navToggle.addEventListener("click", () => {
 });
 
 const contactForm = document.getElementById("contactForm");
-const formFeedback = document.getElementById("formFeedback");
 
-const namaInput = document.getElementById("nama");
-const emailInput = document.getElementById("email");
-const semesterInput = document.getElementById("semester");
-const tanggalInput = document.getElementById("tanggal");
-const prodiInput = document.getElementById("prodi");
-const pesanInput = document.getElementById("pesan");
+if (contactForm && contactForm.dataset.validation === "contact") {
+  const formFeedback = document.getElementById("formFeedback");
 
-contactForm.addEventListener("submit", (event) => {
-  event.preventDefault();
+  const namaInput = document.getElementById("nama");
+  const emailInput = document.getElementById("email");
+  const semesterInput = document.getElementById("semester");
+  const tanggalInput = document.getElementById("tanggal");
+  const prodiInput = document.getElementById("prodi");
+  const pesanInput = document.getElementById("pesan");
 
-  formFeedback.className = "form-feedback-error";
+  contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
 
-  const nama = namaInput.value.trim();
-  if (nama.length < 3 || nama.length > 50) {
-    formFeedback.textContent =
-      "Nama lengkap harus diisi 3 sampai 50 karakter.";
-    return;
-  }
+    formFeedback.className = "form-feedback-error";
 
-  const email = emailInput.value.trim();
-  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const nama = namaInput.value.trim();
+    if (nama.length < 3 || nama.length > 50) {
+      formFeedback.textContent =
+        "Nama lengkap harus diisi 3 sampai 50 karakter.";
+      return;
+    }
 
-  if (!emailPattern.test(email)) {
-    formFeedback.textContent = "Masukkan alamat email yang valid.";
-    return;
-  }
+    const email = emailInput.value.trim();
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-  const semester = Number(semesterInput.value);
-  if (semesterInput.value === "" || semester < 1 || semester > 14) {
-    formFeedback.textContent =
-      "Semester harus diisi dengan angka 1 sampai 14.";
-    return;
-  }
+    if (!emailPattern.test(email)) {
+      formFeedback.textContent = "Masukkan alamat email yang valid.";
+      return;
+    }
 
-  if (tanggalInput.value === "") {
-    formFeedback.textContent = "Tanggal kunjungan harus diisi.";
-    return;
-  }
+    const semester = Number(semesterInput.value);
+    if (semesterInput.value === "" || semester < 1 || semester > 14) {
+      formFeedback.textContent =
+        "Semester harus diisi dengan angka 1 sampai 14.";
+      return;
+    }
 
-  const jenisPesan = document.querySelector(
-    'input[name="jenis_pesan"]:checked',
-  );
+    if (tanggalInput.value === "") {
+      formFeedback.textContent = "Tanggal kunjungan harus diisi.";
+      return;
+    }
 
-  if (!jenisPesan) {
-    formFeedback.textContent = "Pilih jenis pesan.";
-    return;
-  }
+    const jenisPesan = document.querySelector(
+      'input[name="jenis_pesan"]:checked',
+    );
 
-  const topikDipilih = document.querySelectorAll(
-    'input[name="minat[]"]:checked',
-  );
+    if (!jenisPesan) {
+      formFeedback.textContent = "Pilih jenis pesan.";
+      return;
+    }
 
-  if (topikDipilih.length === 0) {
-    formFeedback.textContent =
-      "Pilih minimal satu topik yang diminati.";
-    return;
-  }
+    const topikDipilih = document.querySelectorAll(
+      'input[name="minat[]"]:checked',
+    );
 
-  if (prodiInput.value === "") {
-    formFeedback.textContent = "Pilih program studi.";
-    return;
-  }
+    if (topikDipilih.length === 0) {
+      formFeedback.textContent =
+        "Pilih minimal satu topik yang diminati.";
+      return;
+    }
 
-  const pesan = pesanInput.value.trim();
-  if (pesan.length === 0) {
-    formFeedback.textContent = "Pesan harus diisi.";
-    return;
-  }
+    if (prodiInput.value === "") {
+      formFeedback.textContent = "Pilih program studi.";
+      return;
+    }
 
-  if (pesan.length > 300) {
-    formFeedback.textContent = "Pesan maksimal 300 karakter.";
-    return;
-  }
+    const pesan = pesanInput.value.trim();
+    if (pesan.length === 0) {
+      formFeedback.textContent = "Pesan harus diisi.";
+      return;
+    }
 
-  formFeedback.textContent = "Form berhasil divalidasi.";
-  formFeedback.className = "form-feedback-success";
-  contactForm.submit();
-});
+    if (pesan.length > 300) {
+      formFeedback.textContent = "Pesan maksimal 300 karakter.";
+      return;
+    }
 
-contactForm.addEventListener("input", () => {
-  formFeedback.textContent = "";
-  formFeedback.className = "";
-});
+    formFeedback.textContent = "Form berhasil divalidasi.";
+    formFeedback.className = "form-feedback-success";
+    contactForm.submit();
+  });
 
-contactForm.addEventListener("reset", () => {
-  formFeedback.textContent = "";
-  formFeedback.className = "";
-});
+  contactForm.addEventListener("input", () => {
+    formFeedback.textContent = "";
+    formFeedback.className = "";
+  });
+
+  contactForm.addEventListener("reset", () => {
+    formFeedback.textContent = "";
+    formFeedback.className = "";
+  });
+}
+
 const activityForm = document.getElementById("activityForm");
 
 if (activityForm) {
