@@ -23,14 +23,12 @@ CREATE TABLE `tbl_kontak_2611500005` (
   `prodi` varchar(2) DEFAULT NULL,
   `pesan` varchar(300) DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
-LOCK TABLES `tbl_kontak_2611500005` WRITE;
 /*!40000 ALTER TABLE `tbl_kontak_2611500005` DISABLE KEYS */;
-INSERT INTO `tbl_kontak_2611500005` VALUES (1,'Andi','andi@example.com',2,'2026-11-15','pertanyaan','HTML, CSS','TI','Saya ingin belajar pemrograman web.'),(2,'Uji P12 Enrico','uji-p12-20261205@example.test',5,'2026-12-05','saran','HTML, CSS','TI','Record uji CREATE P12.');
+INSERT INTO `tbl_kontak_2611500005` VALUES (1,'Andi','andi@example.com',2,'2026-11-15','pertanyaan','HTML, CSS','TI','Saya ingin belajar pemrograman web.'),(2,'Uji P12 Enrico','uji-p12-20261205@example.test',5,'2026-12-05','saran','HTML, CSS','TI','Record uji CREATE P12.'),(3,'Uji P12 Final','uji-p12-final-20261205@example.test',5,'2026-12-05','saran','HTML, CSS','TI','Verifikasi INSERT dan PRG P12.');
 /*!40000 ALTER TABLE `tbl_kontak_2611500005` ENABLE KEYS */;
-UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
