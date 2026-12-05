@@ -21,18 +21,19 @@ Validasi sisi klien tetap aktif untuk penggunaan normal melalui atribut data-val
 
 Tabel memiliki sembilan kolom: id, nama, email, semester, tanggal, jenis_pesan, minat, prodi, dan pesan. Kolom id adalah primary key AUTO_INCREMENT.
 
-Ekspor db_pwd_2611500005.sql memuat struktur tabel, data contoh Andi dengan ID 1, dan data uji P12 dengan ID 2. Nilai AUTO_INCREMENT berikutnya adalah 3. Server MySQL lokal yang terlihat melalui phpMyAdmin adalah MySQL 8.4.3.
+Ekspor db_pwd_2611500005.sql memuat struktur tabel, data contoh Andi dengan ID 1, dan data uji P12 dengan ID 2 dan ID 3. Nilai AUTO_INCREMENT berikutnya adalah 4. Server MySQL lokal yang terlihat melalui phpMyAdmin adalah MySQL 8.4.3.
 
 ## Pengujian dan hasil
 
-Pemeriksaan dilakukan pada 5 Desember 2026 melalui Laragon dan Chrome.
+Pemeriksaan dilakukan pada 5 Desember 2026. Halaman dan hasil READ diperiksa di Chrome melalui Laragon; POST valid juga diverifikasi terhadap localhost.
 
 - Halaman P12 terbuka melalui localhost dan GET menampilkan profil, formulir Kontak, serta hasil READ dari database.
 - Hasil READ memperlihatkan record uji P12 ID 2 beserta nilai kolomnya dan record contoh Andi ID 1.
+- POST valid atas nama Uji P12 Final menghasilkan redirect HTTP 302 ke GET. GET menampilkan pesan sukses dan record ID 3; memuat ulang menampilkan record itu tanpa mengulang pesan sukses.
 - Untuk menguji validasi PHP, atribut formulir sementara diubah dari data-validation="contact" menjadi "nonaktif", lalu dikembalikan ke "contact" setelah pengujian.
 - POST tidak valid dengan nama &lt;script&gt;alert(1)&lt;/script&gt;, email tidak valid, semester 15, tanggal kosong, dan program studi kosong menampilkan empat pesan validasi untuk email, semester, tanggal, dan program studi.
 - Setelah redirect ke GET, old input tetap terisi. Pilihan Pertanyaan dan HTML juga pulih. Nilai &lt;script&gt;alert(1)&lt;/script&gt; terlihat sebagai teks biasa dan tidak dieksekusi sebagai markup.
-- Memuat ulang halaman GET menghilangkan pesan dan old input. Daftar READ tetap berisi dua record; POST tidak dikirim ulang dan tidak ada record baru dari pengujian tidak valid.
+- Memuat ulang halaman GET menghilangkan pesan dan old input. Pengujian POST tidak valid tidak menambah record. POST tidak dikirim ulang saat GET dimuat ulang.
 - Cabang kegagalan persiapan atau eksekusi statement diperiksa pada kode. Kegagalan tidak dipaksakan dengan mengubah struktur tabel.
 
 ## Menjalankan aplikasi
