@@ -19,7 +19,8 @@ Aplikasi memakai database `db_pwd_2611500005` dan tabel `tbl_kontak_2611500005`;
 
 ## Tahapan implementasi
 
-Hasil implementasi dan pengujian aktual setiap tahap akan dicatat di sini sesuai urutan praktik modul P13.
+Hasil implementasi dan pengujian aktual setiap tahap dicatat di sini sesuai urutan praktik modul P13.
+
 ## Pemeriksaan baseline dan lingkungan
 
 Pemeriksaan awal dilakukan pada 6 Desember 2026. Apache dan MySQL Laragon aktif; lingkungan lokal melaporkan PHP 8.3.33 dan MySQL 8.4.3. Aplikasi P12 berhasil dibuka di Chrome melalui localhost. Profil, navigasi, formulir kontak, dan fitur READ tampil, dengan record ID 3, 2, dan 1 terbaca dari database.
@@ -27,3 +28,7 @@ Pemeriksaan awal dilakukan pada 6 Desember 2026. Apache dan MySQL Laragon aktif;
 Koneksi ke `db_pwd_2611500005` berhasil dan tabel `tbl_kontak_2611500005` tersedia dengan tiga record. Ekspor `db_pwd_2611500005.sql` mencakup struktur tabel dan tiga record yang sedang menjadi baseline P13. Uji CREATE P12 sebelumnya tercatat di README P12; pemeriksaan ini tidak menambah atau mengubah data database.
 
 Struktur P13 berisi berkas aplikasi P12 beserta `img/foto-profil.jpg`. Direktori `pertemuan-12/` tetap menjadi baseline sumber dan tidak dimodifikasi.
+
+## D. Tautan Edit pada data READ
+
+Setiap record kontak sekarang memiliki tautan `Edit` yang mengirim nilai primary key melalui parameter `id` dan mengarah kembali ke bagian `#contact`. Pemeriksaan halaman P13 di localhost menghasilkan tiga tautan dengan ID 3, 2, dan 1 sesuai urutan data; `php -l` juga melaporkan tidak ada kesalahan sintaks. Pada tahap ini tautan hanya membentuk URL; penerimaan parameter ditambahkan pada tahap E.

@@ -704,6 +704,7 @@ $formData = $oldInput;
                             <p><strong>Topik yang Diminati:</strong> <?= bersihkan($data["minat"]); ?></p>
                             <p><strong>Program Studi:</strong> <?= bersihkan($data["prodi"]); ?></p>
                             <p><strong>Pesan:</strong> <?= nl2br(bersihkan($data["pesan"])); ?></p>
+                            <a class="edit-link" href="index.php?id=<?= (int) $data["id"] ?>#contact">Edit</a>
                         </section>
                     <?php endforeach; ?>
                 <?php else: ?>
