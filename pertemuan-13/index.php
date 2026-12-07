@@ -657,7 +657,7 @@ $minatForm = array_values(array_unique($minatForm));
                         minlength="3"
                         maxlength="50"
                         required
-                        value="<?= bersihkan((string) ($formData['nama'] ?? '')) ?>"
+                        value="<?= bersihkan((string) ($nilaiForm['nama'] ?? '')) ?>"
                     >
                 </div>
 
@@ -670,7 +670,7 @@ $minatForm = array_values(array_unique($minatForm));
                         name="email"
                         placeholder="nama@email.com"
                         required
-                        value="<?= bersihkan((string) ($formData['email'] ?? '')) ?>"
+                        value="<?= bersihkan((string) ($nilaiForm['email'] ?? '')) ?>"
                     >
                 </div>
 
@@ -684,7 +684,7 @@ $minatForm = array_values(array_unique($minatForm));
                         min="1"
                         max="14"
                         required
-                        value="<?= bersihkan((string) ($formData['semester'] ?? '')) ?>"
+                        value="<?= bersihkan((string) ($nilaiForm['semester'] ?? '')) ?>"
                     >
                 </div>
 
@@ -696,7 +696,7 @@ $minatForm = array_values(array_unique($minatForm));
                         id="tanggal"
                         name="tanggal"
                         required
-                        value="<?= bersihkan((string) ($formData['tanggal'] ?? '')) ?>"
+                        value="<?= bersihkan((string) ($nilaiForm['tanggal'] ?? '')) ?>"
                     >
                 </div>
 
@@ -767,7 +767,7 @@ $minatForm = array_values(array_unique($minatForm));
                         maxlength="300"
                         placeholder="Tulis pesan Anda"
                         required
-                    ><?= bersihkan((string) ($formData['pesan'] ?? '')) ?></textarea>
+                    ><?= bersihkan((string) ($nilaiForm['pesan'] ?? '')) ?></textarea>
                 </div>
 
                 <button type="submit">Kirim</button>

@@ -52,3 +52,7 @@ Variabel `$nilaiForm` memilih `$dataEdit` hanya ketika mode edit mempunyai recor
 ## G.2. Prefill checkbox minat
 
 Nilai `minat` dari database yang berbentuk teks dipisah berdasarkan koma, dipangkas spasinya, lalu dibatasi ke pilihan `HTML` dan `CSS`. Larik `$minatForm` juga menerima larik `oldInput` pada mode tambah. Pemeriksaan GET tanpa ID menghasilkan checkbox kosong; GET `id=3` menandai HTML dan CSS. PHP tidak melaporkan kesalahan sintaks.
+
+## G.3. Prefill input dan textarea
+
+Input nama, email, semester, tanggal, dan textarea pesan memakai `$nilaiForm`; nilai yang ditampilkan tetap di-escape melalui `bersihkan()`. GET `id=3` menampilkan nama “Uji P12 Final”, email, semester 5, tanggal 2026-12-05, dan pesan record tersebut. Mode tambah tetap kosong. Pemeriksaan sintaks PHP berhasil.
