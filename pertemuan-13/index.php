@@ -82,6 +82,10 @@ if ($modeEdit && $idEdit !== null) {
     }
 }
 
+// H.1-H.3: Tampilkan formulir edit hanya untuk record yang ditemukan.
+$recordEditDitemukan = is_array($dataEdit);
+$tampilkanFormKontak = !$modeEdit || $recordEditDitemukan;
+
 $daftarKategori = ["Akademik", "Lomba", "Workshop", "Organisasi", "Pengabdian"];
 
 function normalizeFormText($value): string
@@ -432,7 +436,8 @@ $minatForm = array_values(array_unique($minatForm));
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Profil Mahasiswa - Pertemuan 12</title>
+    <link rel="icon" href="data:,">
+    <title>Profil Mahasiswa - Pertemuan 13</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -654,6 +659,12 @@ $minatForm = array_values(array_unique($minatForm));
                 <a target="_blank" href="https://github.com/<?= PROFIL_GITHUB ?>">profil GitHub saya</a>
             </p>
 
+            <?php if (!$tampilkanFormKontak): ?>
+                <p class="form-feedback-error" role="alert">
+                    Formulir edit tidak ditampilkan karena ID tidak valid atau record tidak ditemukan.
+                </p>
+            <?php else: ?>
+            <h3 class="contact-form-title"><?= $modeEdit ? 'Edit Data Kontak' : 'Tambah Data Kontak' ?></h3>
             <form id="contactForm" action="<?= bersihkan($contactFormAction) ?>" method="post" data-validation="<?= $modeEdit ? 'read-only' : 'contact' ?>" novalidate>
                 <?php if (!$modeEdit): ?>
                     <input type="hidden" name="form_type" value="kontak">
@@ -669,6 +680,7 @@ $minatForm = array_values(array_unique($minatForm));
                         minlength="3"
                         maxlength="50"
                         required
+                        <?= $modeEdit ? 'readonly' : '' ?>
                         value="<?= bersihkan((string) ($nilaiForm['nama'] ?? '')) ?>"
                     >
                 </div>
@@ -682,6 +694,7 @@ $minatForm = array_values(array_unique($minatForm));
                         name="email"
                         placeholder="nama@email.com"
                         required
+                        <?= $modeEdit ? 'readonly' : '' ?>
                         value="<?= bersihkan((string) ($nilaiForm['email'] ?? '')) ?>"
                     >
                 </div>
@@ -696,6 +709,7 @@ $minatForm = array_values(array_unique($minatForm));
                         min="1"
                         max="14"
                         required
+                        <?= $modeEdit ? 'readonly' : '' ?>
                         value="<?= bersihkan((string) ($nilaiForm['semester'] ?? '')) ?>"
                     >
                 </div>
@@ -708,6 +722,7 @@ $minatForm = array_values(array_unique($minatForm));
                         id="tanggal"
                         name="tanggal"
                         required
+                        <?= $modeEdit ? 'readonly' : '' ?>
                         value="<?= bersihkan((string) ($nilaiForm['tanggal'] ?? '')) ?>"
                     >
                 </div>
@@ -721,6 +736,7 @@ $minatForm = array_values(array_unique($minatForm));
                         value="pertanyaan"
                         required
                         <?= (($nilaiForm['jenis_pesan'] ?? '') === 'pertanyaan') ? 'checked' : '' ?>
+                        <?= $modeEdit ? 'disabled' : '' ?>
                     >
                     <label for="pertanyaan">Pertanyaan</label>
 
@@ -730,6 +746,7 @@ $minatForm = array_values(array_unique($minatForm));
                         name="jenis_pesan"
                         value="saran"
                         <?= (($nilaiForm['jenis_pesan'] ?? '') === 'saran') ? 'checked' : '' ?>
+                        <?= $modeEdit ? 'disabled' : '' ?>
                     >
                     <label for="saran">Saran</label>
                 </div>
@@ -742,6 +759,7 @@ $minatForm = array_values(array_unique($minatForm));
                         name="minat[]"
                         value="HTML"
                         <?= in_array('HTML', $minatForm, true) ? 'checked' : '' ?>
+                        <?= $modeEdit ? 'disabled' : '' ?>
                     >
                     <label for="minat-html">HTML</label>
 
@@ -751,6 +769,7 @@ $minatForm = array_values(array_unique($minatForm));
                         name="minat[]"
                         value="CSS"
                         <?= in_array('CSS', $minatForm, true) ? 'checked' : '' ?>
+                        <?= $modeEdit ? 'disabled' : '' ?>
                     >
                     <label for="minat-css">CSS</label>
                 </div>
@@ -762,6 +781,7 @@ $minatForm = array_values(array_unique($minatForm));
                         id="prodi"
                         name="prodi"
                         required
+                        <?= $modeEdit ? 'disabled' : '' ?>
                     >
                         <option value="">-- Pilih Program Studi --</option>
                         <option value="SI" <?= (($nilaiForm['prodi'] ?? '') === 'SI') ? 'selected' : '' ?>>Sistem Informasi</option>
@@ -779,6 +799,7 @@ $minatForm = array_values(array_unique($minatForm));
                         maxlength="300"
                         placeholder="Tulis pesan Anda"
                         required
+                        <?= $modeEdit ? 'readonly' : '' ?>
                     ><?= bersihkan((string) ($nilaiForm['pesan'] ?? '')) ?></textarea>
                 </div>
 
@@ -790,28 +811,39 @@ $minatForm = array_values(array_unique($minatForm));
                 <?php endif; ?>
                 <p id="formFeedback"></p>
             </form>
+            <?php endif; ?>
 
-            <article id="hasilKontak" class="submission-result" aria-live="polite">
+            <article id="hasilKontak" class="submission-result contact-results" aria-live="polite">
                 <h3>Data Kontak dari Basis Data</h3>
                 <?php if (count($dataKontak) > 0): ?>
-                    <?php foreach ($dataKontak as $data): ?>
-                        <section>
-                            <p><strong>ID:</strong> <?= bersihkan($data["id"]); ?></p>
-                            <p><strong>Nama:</strong> <?= bersihkan($data["nama"]); ?></p>
-                            <p><strong>Email:</strong> <?= bersihkan($data["email"]); ?></p>
-                            <p><strong>Semester:</strong> <?= bersihkan($data["semester"]); ?></p>
-                            <p><strong>Tanggal Kunjungan:</strong> <?= bersihkan($data["tanggal"]); ?></p>
-                            <p><strong>Jenis Pesan:</strong> <?= bersihkan($data["jenis_pesan"]); ?></p>
-                            <p><strong>Topik yang Diminati:</strong> <?= bersihkan($data["minat"]); ?></p>
-                            <p><strong>Program Studi:</strong> <?= bersihkan($data["prodi"]); ?></p>
-                            <p><strong>Pesan:</strong> <?= nl2br(bersihkan($data["pesan"])); ?></p>
-                            <a class="edit-link" href="index.php?id=<?= (int) $data["id"] ?>#contact">Edit</a>
-                        </section>
-                    <?php endforeach; ?>
+                    <div class="contact-cards">
+                        <?php foreach ($dataKontak as $data): ?>
+                            <section class="contact-card">
+                                <div class="contact-card-header">
+                                    <h4><?= bersihkan($data["nama"]); ?></h4>
+                                    <span class="contact-record-id">ID <?= (int) $data["id"] ?></span>
+                                </div>
+                                <dl class="contact-card-fields">
+                                    <div><dt>Email</dt><dd><?= bersihkan($data["email"]); ?></dd></div>
+                                    <div><dt>Semester</dt><dd><?= bersihkan($data["semester"]); ?></dd></div>
+                                    <div><dt>Tanggal Kunjungan</dt><dd><?= bersihkan($data["tanggal"]); ?></dd></div>
+                                    <div><dt>Jenis Pesan</dt><dd><?= bersihkan($data["jenis_pesan"]); ?></dd></div>
+                                    <div><dt>Topik yang Diminati</dt><dd><?= bersihkan($data["minat"]); ?></dd></div>
+                                    <div><dt>Program Studi</dt><dd><?= bersihkan($data["prodi"]); ?></dd></div>
+                                    <div class="contact-card-message"><dt>Pesan</dt><dd><?= nl2br(bersihkan($data["pesan"])); ?></dd></div>
+                                </dl>
+                                <a
+                                    class="edit-link"
+                                    href="index.php?id=<?= (int) $data["id"] ?>#contact"
+                                    aria-label="Edit data kontak <?= bersihkan($data["nama"]) ?>"
+                                >Edit</a>
+                            </section>
+                        <?php endforeach; ?>
+                    </div>
                 <?php else: ?>
                     <p>Belum ada data kontak yang tersimpan.</p>
                 <?php endif; ?>
-                </article>
+            </article>
         </section>
     </main>
 

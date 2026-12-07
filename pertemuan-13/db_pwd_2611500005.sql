@@ -1,3 +1,6 @@
+-- Ekspor P13 database db_pwd_2611500005, diperiksa 6 Desember 2026.
+-- Pengujian P13 bersifat baca-saja; ekspor memuat tiga record baseline.
+
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
