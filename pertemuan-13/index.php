@@ -332,11 +332,6 @@ if (!is_array($oldInput)) {
     $oldInput = [];
 }
 
-$oldMinat = $oldInput['minat'] ?? [];
-if (!is_array($oldMinat)) {
-    $oldMinat = [];
-}
-
 unset($_SESSION['form_errors'], $_SESSION['status_validasi'], $_SESSION['old_input']);
 
 // P6: PHP dasar dan pemrograman sisi peladen
@@ -402,6 +397,25 @@ $labelRencana = [
 // G.1: Pisahkan sumber nilai awal formulir tambah dan formulir edit.
 $nilaiForm = ($modeEdit && is_array($dataEdit)) ? $dataEdit : $oldInput;
 $formData = $oldInput;
+
+// G.2: Ubah kolom minat menjadi larik topik untuk prefill checkbox.
+$minatTersimpan = $nilaiForm['minat'] ?? [];
+if (is_string($minatTersimpan)) {
+    $minatTersimpan = explode(',', $minatTersimpan);
+}
+
+$minatForm = [];
+if (is_array($minatTersimpan)) {
+    foreach ($minatTersimpan as $topik) {
+        if (is_string($topik)) {
+            $topik = trim($topik);
+            if (in_array($topik, ['HTML', 'CSS'], true)) {
+                $minatForm[] = $topik;
+            }
+        }
+    }
+}
+$minatForm = array_values(array_unique($minatForm));
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -715,7 +729,7 @@ $formData = $oldInput;
                         id="minat-html"
                         name="minat[]"
                         value="HTML"
-                        <?= in_array('HTML', $oldMinat, true) ? 'checked' : '' ?>
+                        <?= in_array('HTML', $minatForm, true) ? 'checked' : '' ?>
                     >
                     <label for="minat-html">HTML</label>
 
@@ -724,7 +738,7 @@ $formData = $oldInput;
                         id="minat-css"
                         name="minat[]"
                         value="CSS"
-                        <?= in_array('CSS', $oldMinat, true) ? 'checked' : '' ?>
+                        <?= in_array('CSS', $minatForm, true) ? 'checked' : '' ?>
                     >
                     <label for="minat-css">CSS</label>
                 </div>

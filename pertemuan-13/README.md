@@ -48,3 +48,7 @@ Pemeriksaan localhost: ID 3 dan 1 menghasilkan “Data berhasil ditemukan”; ID
 ## G.1. Sumber nilai formulir
 
 Variabel `$nilaiForm` memilih `$dataEdit` hanya ketika mode edit mempunyai record yang ditemukan. Mode tambah tetap memakai `$oldInput` dari session. Pemeriksaan sintaks dan GET ID 3 berhasil; form tambah tetap menampilkan nilai kosong sebagaimana baseline. Pengikatan `$nilaiForm` ke elemen formulir dilakukan pada tahap G.3 dan G.4.
+
+## G.2. Prefill checkbox minat
+
+Nilai `minat` dari database yang berbentuk teks dipisah berdasarkan koma, dipangkas spasinya, lalu dibatasi ke pilihan `HTML` dan `CSS`. Larik `$minatForm` juga menerima larik `oldInput` pada mode tambah. Pemeriksaan GET tanpa ID menghasilkan checkbox kosong; GET `id=3` menandai HTML dan CSS. PHP tidak melaporkan kesalahan sintaks.
