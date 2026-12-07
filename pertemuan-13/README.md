@@ -38,3 +38,9 @@ Setiap record kontak sekarang memiliki tautan `Edit` yang mengirim nilai primary
 Parameter `id` diterima sebagai teks, dibersihkan dengan `trim()`, lalu diperiksa memakai `FILTER_VALIDATE_INT` dengan batas minimum 1. Masukan non-string, kosong, nol, negatif, atau bukan bilangan bulat menampilkan pesan ID tidak valid.
 
 Pemeriksaan GET localhost: `id=3` menampilkan pesan valid; `id=abc`, `id[]=3`, `id=-1`, dan `id=0` menampilkan pesan tidak valid. `php -l pertemuan-13/index.php` melaporkan tidak ada kesalahan sintaks. Pengujian ini tidak mengubah data database.
+
+## F. Pengambilan satu record
+
+ID valid dipakai pada kueri `SELECT` dengan placeholder `?`, `mysqli_stmt_bind_param()` bertipe `i`, `mysqli_stmt_execute()`, dan `mysqli_stmt_get_result()`. Aplikasi membedakan record ditemukan, record tidak ditemukan, dan kegagalan penyiapan atau eksekusi statement.
+
+Pemeriksaan localhost: ID 3 dan 1 menghasilkan “Data berhasil ditemukan”; ID 999999 menghasilkan pesan tidak ditemukan; ID `abc` tetap ditolak di tahap validasi. `php -l` melaporkan tidak ada kesalahan sintaks. Kegagalan statement tidak dipaksakan karena akan mengharuskan mengubah kondisi database.

@@ -41,6 +41,47 @@ if ($modeEdit) {
     }
 }
 
+// P13: Mengambil satu record berdasarkan primary key dengan prepared statement.
+$dataEdit = null;
+if ($modeEdit && $idEdit !== null) {
+    $sqlEdit = 'SELECT id, nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan
+        FROM tbl_kontak_2611500005 WHERE id = ?';
+    $stmtEdit = mysqli_prepare($koneksi, $sqlEdit);
+
+    if (!$stmtEdit) {
+        $pesanEdit = 'Kueri pengambilan data gagal disiapkan.';
+        $tipePesanEdit = 'error';
+    } elseif (!mysqli_stmt_bind_param($stmtEdit, 'i', $idEdit)) {
+        $pesanEdit = 'Parameter ID gagal disiapkan.';
+        $tipePesanEdit = 'error';
+        mysqli_stmt_close($stmtEdit);
+    } elseif (!mysqli_stmt_execute($stmtEdit)) {
+        $pesanEdit = 'Pengambilan data gagal dijalankan.';
+        $tipePesanEdit = 'error';
+        mysqli_stmt_close($stmtEdit);
+    } else {
+        $hasilEdit = mysqli_stmt_get_result($stmtEdit);
+
+        if (!$hasilEdit) {
+            $pesanEdit = 'Hasil pengambilan data gagal dibaca.';
+            $tipePesanEdit = 'error';
+        } else {
+            $dataEdit = mysqli_fetch_assoc($hasilEdit) ?: null;
+            mysqli_free_result($hasilEdit);
+
+            if ($dataEdit === null) {
+                $pesanEdit = 'Data dengan ID tersebut tidak ditemukan.';
+                $tipePesanEdit = 'error';
+            } else {
+                $pesanEdit = 'Data berhasil ditemukan.';
+                $tipePesanEdit = 'success';
+            }
+        }
+
+        mysqli_stmt_close($stmtEdit);
+    }
+}
+
 $daftarKategori = ["Akademik", "Lomba", "Workshop", "Organisasi", "Pengabdian"];
 
 function normalizeFormText($value): string
