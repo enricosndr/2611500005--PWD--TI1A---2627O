@@ -56,3 +56,11 @@ Nilai `minat` dari database yang berbentuk teks dipisah berdasarkan koma, dipang
 ## G.3. Prefill input dan textarea
 
 Input nama, email, semester, tanggal, dan textarea pesan memakai `$nilaiForm`; nilai yang ditampilkan tetap di-escape melalui `bersihkan()`. GET `id=3` menampilkan nama “Uji P12 Final”, email, semester 5, tanggal 2026-12-05, dan pesan record tersebut. Mode tambah tetap kosong. Pemeriksaan sintaks PHP berhasil.
+
+## G.4. Radio dan select dari record
+
+Pilihan radio jenis pesan dan select program studi kini juga membaca `$nilaiForm`; checkbox tetap membaca `$minatForm`. Pemeriksaan GET `id=1` memilih Pertanyaan dan TI, sedangkan `id=3` memilih Saran dan TI.
+
+## G.5. Mode edit hanya untuk menampilkan data
+
+Pada mode edit, tombol Kirim/Batal dan penanda form CREATE tidak ditampilkan. JavaScript validasi CREATE tidak dijalankan pada form edit, action mempertahankan ID, dan server menolak POST mode edit dengan HTTP 405. POST percobaan `id=3` tertolak dan tiga record tetap terlihat pada hasil READ. PHP tidak melaporkan kesalahan sintaks.

@@ -109,6 +109,12 @@ $pesanKesalahanKegiatan = '';
 $pesanKesalahan = '';
 $formType = normalizeFormText($_POST['form_type'] ?? '');
 
+// P13: Jangan izinkan POST mode edit menyimpan data sebelum materi P14.
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && $modeEdit) {
+    http_response_code(405);
+    exit('Formulir edit hanya menampilkan data pada P13.');
+}
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($formType === 'rencana_kegiatan') {
         if ($namaKegiatan === '') {
@@ -396,7 +402,11 @@ $labelRencana = [
 
 // G.1: Pisahkan sumber nilai awal formulir tambah dan formulir edit.
 $nilaiForm = ($modeEdit && is_array($dataEdit)) ? $dataEdit : $oldInput;
-$formData = $oldInput;
+$contactFormAction = 'index.php';
+if ($modeEdit) {
+    $contactFormAction .= '?id=' . (int) ($idEdit ?? 0);
+}
+$contactFormAction .= '#contact';
 
 // G.2: Ubah kolom minat menjadi larik topik untuk prefill checkbox.
 $minatTersimpan = $nilaiForm['minat'] ?? [];
@@ -644,8 +654,10 @@ $minatForm = array_values(array_unique($minatForm));
                 <a target="_blank" href="https://github.com/<?= PROFIL_GITHUB ?>">profil GitHub saya</a>
             </p>
 
-            <form id="contactForm" action="index.php#contact" method="post" data-validation="contact" novalidate>
-                <input type="hidden" name="form_type" value="kontak">
+            <form id="contactForm" action="<?= bersihkan($contactFormAction) ?>" method="post" data-validation="<?= $modeEdit ? 'read-only' : 'contact' ?>" novalidate>
+                <?php if (!$modeEdit): ?>
+                    <input type="hidden" name="form_type" value="kontak">
+                <?php endif; ?>
                 <div class="form-group">
                     <label for="nama">Nama Lengkap</label><br>
                     <input
@@ -708,7 +720,7 @@ $minatForm = array_values(array_unique($minatForm));
                         name="jenis_pesan"
                         value="pertanyaan"
                         required
-                        <?= (($formData['jenis_pesan'] ?? '') === 'pertanyaan') ? 'checked' : '' ?>
+                        <?= (($nilaiForm['jenis_pesan'] ?? '') === 'pertanyaan') ? 'checked' : '' ?>
                     >
                     <label for="pertanyaan">Pertanyaan</label>
 
@@ -717,7 +729,7 @@ $minatForm = array_values(array_unique($minatForm));
                         id="saran"
                         name="jenis_pesan"
                         value="saran"
-                        <?= (($formData['jenis_pesan'] ?? '') === 'saran') ? 'checked' : '' ?>
+                        <?= (($nilaiForm['jenis_pesan'] ?? '') === 'saran') ? 'checked' : '' ?>
                     >
                     <label for="saran">Saran</label>
                 </div>
@@ -752,9 +764,9 @@ $minatForm = array_values(array_unique($minatForm));
                         required
                     >
                         <option value="">-- Pilih Program Studi --</option>
-                        <option value="SI" <?= (($formData['prodi'] ?? '') === 'SI') ? 'selected' : '' ?>>Sistem Informasi</option>
-                        <option value="BD" <?= (($formData['prodi'] ?? '') === 'BD') ? 'selected' : '' ?>>Bisnis Digital</option>
-                        <option value="TI" <?= (($formData['prodi'] ?? '') === 'TI') ? 'selected' : '' ?>>Teknik Informatika</option>
+                        <option value="SI" <?= (($nilaiForm['prodi'] ?? '') === 'SI') ? 'selected' : '' ?>>Sistem Informasi</option>
+                        <option value="BD" <?= (($nilaiForm['prodi'] ?? '') === 'BD') ? 'selected' : '' ?>>Bisnis Digital</option>
+                        <option value="TI" <?= (($nilaiForm['prodi'] ?? '') === 'TI') ? 'selected' : '' ?>>Teknik Informatika</option>
                     </select>
                 </div>
 
@@ -770,8 +782,12 @@ $minatForm = array_values(array_unique($minatForm));
                     ><?= bersihkan((string) ($nilaiForm['pesan'] ?? '')) ?></textarea>
                 </div>
 
-                <button type="submit">Kirim</button>
-                <button type="reset">Batal</button>
+                <?php if ($modeEdit): ?>
+                    <p class="edit-notice">Formulir edit sedang dalam tahap penyajian data. Penyimpanan perubahan akan diterapkan pada P14.</p>
+                <?php else: ?>
+                    <button type="submit">Kirim</button>
+                    <button type="reset">Batal</button>
+                <?php endif; ?>
                 <p id="formFeedback"></p>
             </form>
 
