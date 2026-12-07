@@ -44,3 +44,7 @@ Pemeriksaan GET localhost: `id=3` menampilkan pesan valid; `id=abc`, `id[]=3`, `
 ID valid dipakai pada kueri `SELECT` dengan placeholder `?`, `mysqli_stmt_bind_param()` bertipe `i`, `mysqli_stmt_execute()`, dan `mysqli_stmt_get_result()`. Aplikasi membedakan record ditemukan, record tidak ditemukan, dan kegagalan penyiapan atau eksekusi statement.
 
 Pemeriksaan localhost: ID 3 dan 1 menghasilkan “Data berhasil ditemukan”; ID 999999 menghasilkan pesan tidak ditemukan; ID `abc` tetap ditolak di tahap validasi. `php -l` melaporkan tidak ada kesalahan sintaks. Kegagalan statement tidak dipaksakan karena akan mengharuskan mengubah kondisi database.
+
+## G.1. Sumber nilai formulir
+
+Variabel `$nilaiForm` memilih `$dataEdit` hanya ketika mode edit mempunyai record yang ditemukan. Mode tambah tetap memakai `$oldInput` dari session. Pemeriksaan sintaks dan GET ID 3 berhasil; form tambah tetap menampilkan nilai kosong sebagaimana baseline. Pengikatan `$nilaiForm` ke elemen formulir dilakukan pada tahap G.3 dan G.4.

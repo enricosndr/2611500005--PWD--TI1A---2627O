@@ -399,6 +399,8 @@ $labelRencana = [
     "deskripsi_kegiatan" => "Deskripsi Kegiatan",
 ];
 
+// G.1: Pisahkan sumber nilai awal formulir tambah dan formulir edit.
+$nilaiForm = ($modeEdit && is_array($dataEdit)) ? $dataEdit : $oldInput;
 $formData = $oldInput;
 ?>
 <!DOCTYPE html>
