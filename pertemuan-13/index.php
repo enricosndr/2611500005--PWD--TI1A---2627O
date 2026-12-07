@@ -1,0 +1,722 @@
+<?php
+session_start();
+require_once("fungsi.php");
+require_once("koneksi.php");
+
+// P11: Mengambil data kontak dari basis data menggunakan operasi READ.
+$sql = "SELECT * FROM tbl_kontak_2611500005 ORDER BY id DESC";
+$hasil = mysqli_query($koneksi, $sql);
+
+// P11: Memeriksa keberhasilan kueri SELECT.
+if (!$hasil) {
+    die("Kueri SELECT gagal dijalankan.");
+}
+
+// P11: Mengambil hasil kueri sebagai larik asosiatif.
+$dataKontak = [];
+while ($baris = mysqli_fetch_assoc($hasil)) {
+    $dataKontak[] = $baris;
+}
+
+$daftarKategori = ["Akademik", "Lomba", "Workshop", "Organisasi", "Pengabdian"];
+
+function normalizeFormText($value): string
+{
+    return is_scalar($value) ? trim((string) $value) : '';
+}
+
+// P7: menerima input POST dan menormalisasi teks
+$nama = normalizeFormText($_POST['nama'] ?? '');
+$email = normalizeFormText($_POST['email'] ?? '');
+$semesterForm = normalizeFormText($_POST['semester'] ?? '');
+$tanggal = normalizeFormText($_POST['tanggal'] ?? '');
+$jenisPesan = normalizeFormText($_POST['jenis_pesan'] ?? '');
+$prodi = normalizeFormText($_POST['prodi'] ?? '');
+$pesan = normalizeFormText($_POST['pesan'] ?? '');
+$minat = $_POST['minat'] ?? [];
+
+$namaKegiatan = normalizeFormText($_POST['nama_kegiatan'] ?? '');
+$kategoriKegiatan = normalizeFormText($_POST['kategori_kegiatan'] ?? '');
+$statusKegiatan = normalizeFormText($_POST['status_kegiatan'] ?? '');
+$tanggalKegiatan = normalizeFormText($_POST['tanggal_kegiatan'] ?? '');
+$lokasiKegiatan = normalizeFormText($_POST['lokasi_kegiatan'] ?? '');
+$deskripsiKegiatan = normalizeFormText($_POST['deskripsi_kegiatan'] ?? '');
+$pesanKesalahanKegiatan = '';
+$pesanKesalahan = '';
+$formType = normalizeFormText($_POST['form_type'] ?? '');
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if ($formType === 'rencana_kegiatan') {
+        if ($namaKegiatan === '') {
+            $pesanKesalahanKegiatan .= 'Nama kegiatan wajib diisi. ';
+        } elseif (mb_strlen($namaKegiatan, 'UTF-8') > 100) {
+            $pesanKesalahanKegiatan .= 'Nama kegiatan maksimal 100 karakter. ';
+        }
+
+        if (!in_array($kategoriKegiatan, $daftarKategori, true)) {
+            $pesanKesalahanKegiatan .= 'Kategori kegiatan wajib dipilih. ';
+        }
+
+        if (!in_array($statusKegiatan, ['Belum Dimulai', 'Sedang Berjalan', 'Selesai'], true)) {
+            $pesanKesalahanKegiatan .= 'Status kegiatan wajib dipilih. ';
+        }
+
+        if ($tanggalKegiatan === '') {
+            $pesanKesalahanKegiatan .= 'Tanggal pelaksanaan wajib diisi. ';
+        } elseif (
+            !preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $tanggalKegiatan, $tanggalParts)
+            || !checkdate((int) $tanggalParts[2], (int) $tanggalParts[3], (int) $tanggalParts[1])
+        ) {
+            $pesanKesalahanKegiatan .= 'Tanggal pelaksanaan tidak valid. ';
+        }
+
+        if ($lokasiKegiatan === '') {
+            $pesanKesalahanKegiatan .= 'Lokasi kegiatan wajib diisi. ';
+        } elseif (mb_strlen($lokasiKegiatan, 'UTF-8') > 150) {
+            $pesanKesalahanKegiatan .= 'Lokasi kegiatan maksimal 150 karakter. ';
+        }
+
+        if ($deskripsiKegiatan === '') {
+            $pesanKesalahanKegiatan .= 'Deskripsi kegiatan wajib diisi. ';
+        } elseif (mb_strlen($deskripsiKegiatan, 'UTF-8') > 500) {
+            $pesanKesalahanKegiatan .= 'Deskripsi kegiatan maksimal 500 karakter. ';
+        }
+
+        if ($pesanKesalahanKegiatan === '') {
+            $rencanaKegiatanData = $_SESSION["rencana"] ?? [];
+            $rencanaKegiatanData[] = [
+                'nama_kegiatan' => $namaKegiatan,
+                'kategori_kegiatan' => $kategoriKegiatan,
+                'status_kegiatan' => $statusKegiatan,
+                'tanggal_kegiatan' => $tanggalKegiatan,
+                'lokasi_kegiatan' => $lokasiKegiatan,
+                'deskripsi_kegiatan' => $deskripsiKegiatan,
+            ];
+            $_SESSION["rencana"] = $rencanaKegiatanData;
+            unset($_SESSION['rencana_kegiatan_error'], $_SESSION['rencana_kegiatan_input']);
+            header('Location: index.php#rencana-kegiatan');
+            exit;
+        }
+
+        $_SESSION['rencana_kegiatan_error'] = $pesanKesalahanKegiatan;
+        $_SESSION['rencana_kegiatan_input'] = [
+            'nama_kegiatan' => $namaKegiatan,
+            'kategori_kegiatan' => $kategoriKegiatan,
+            'status_kegiatan' => $statusKegiatan,
+            'tanggal_kegiatan' => $tanggalKegiatan,
+            'lokasi_kegiatan' => $lokasiKegiatan,
+            'deskripsi_kegiatan' => $deskripsiKegiatan,
+        ];
+        header('Location: index.php#rencana-kegiatan');
+        exit;
+    }
+
+    if ($formType !== 'kontak') {
+        http_response_code(400);
+        exit('Jenis formulir tidak valid.');
+    }
+
+    // P12: Normalisasi data formulir.
+    $nama = normalizeFormText($_POST['nama'] ?? null);
+    $email = normalizeFormText($_POST['email'] ?? null);
+    $semesterForm = normalizeFormText($_POST['semester'] ?? null);
+    $tanggal = normalizeFormText($_POST['tanggal'] ?? null);
+    $jenisPesan = normalizeFormText($_POST['jenis_pesan'] ?? null);
+    $prodi = normalizeFormText($_POST['prodi'] ?? null);
+    $pesan = normalizeFormText($_POST['pesan'] ?? null);
+
+    $errors = [];
+    $minatInput = $_POST['minat'] ?? [];
+    $minatValid = [];
+    $minatTidakValid = false;
+    $pilihanMinatDiizinkan = ['HTML', 'CSS'];
+
+    if (is_array($minatInput)) {
+        foreach ($minatInput as $pilihan) {
+            if (is_string($pilihan) && in_array($pilihan, $pilihanMinatDiizinkan, true)) {
+                $minatValid[] = $pilihan;
+            } else {
+                $minatTidakValid = true;
+            }
+        }
+    } else {
+        $minatTidakValid = true;
+    }
+
+    $minatValid = array_values(array_unique($minatValid));
+
+    // P12: Validasi sisi server.
+    if (mb_strlen($nama, 'UTF-8') < 3 || mb_strlen($nama, 'UTF-8') > 50) {
+        $errors[] = 'Nama harus diisi 3 sampai 50 karakter.';
+    }
+
+    if (
+        mb_strlen($email, 'UTF-8') > 255
+        || filter_var($email, FILTER_VALIDATE_EMAIL) === false
+    ) {
+        $errors[] = 'Alamat email tidak valid.';
+    }
+
+    $semesterValid = filter_var($semesterForm, FILTER_VALIDATE_INT);
+    if ($semesterValid === false || $semesterValid < 1 || $semesterValid > 14) {
+        $errors[] = 'Semester harus berupa angka 1 sampai 14.';
+    }
+
+    $tanggalValid = false;
+    if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $tanggal)) {
+        $bagianTanggal = explode('-', $tanggal);
+        $tanggalValid = checkdate(
+            (int) $bagianTanggal[1],
+            (int) $bagianTanggal[2],
+            (int) $bagianTanggal[0]
+        );
+    }
+    if (!$tanggalValid) {
+        $errors[] = 'Tanggal kunjungan tidak valid.';
+    }
+
+    if (!in_array($jenisPesan, ['pertanyaan', 'saran'], true)) {
+        $errors[] = 'Jenis pesan tidak valid.';
+    }
+
+    if ($minatTidakValid) {
+        $errors[] = 'Pilihan topik tidak valid.';
+    }
+    if (count($minatValid) === 0) {
+        $errors[] = 'Pilih minimal satu topik yang diminati.';
+    }
+
+    // Pertahankan semua pilihan program studi yang tersedia pada baseline P11.
+    if (!in_array($prodi, ['SI', 'BD', 'TI'], true)) {
+        $errors[] = 'Program studi tidak valid.';
+    }
+
+    if ($pesan === '' || mb_strlen($pesan, 'UTF-8') > 300) {
+        $errors[] = 'Pesan harus diisi dan maksimal 300 karakter.';
+    }
+
+    // Nilai ini dipakai untuk mengisi kembali formulir jika proses gagal.
+    $oldInput = [
+        'nama' => $nama,
+        'email' => $email,
+        'semester' => $semesterForm,
+        'tanggal' => $tanggal,
+        'jenis_pesan' => $jenisPesan,
+        'minat' => $minatValid,
+        'prodi' => $prodi,
+        'pesan' => $pesan,
+    ];
+
+    if (count($errors) > 0) {
+        $_SESSION['form_errors'] = $errors;
+        $_SESSION['old_input'] = $oldInput;
+        unset($_SESSION['status_validasi']);
+    } else {
+        $minat = implode(', ', $minatValid);
+        $sqlInsert = 'INSERT INTO tbl_kontak_2611500005
+            (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)';
+
+        $stmt = mysqli_prepare($koneksi, $sqlInsert);
+
+        if (!$stmt) {
+            $_SESSION['form_errors'] = ['Kueri penyimpanan data gagal disiapkan.'];
+            $_SESSION['old_input'] = $oldInput;
+            unset($_SESSION['status_validasi']);
+        } else {
+            $parameterTerikat = mysqli_stmt_bind_param(
+                $stmt,
+                'ssisssss',
+                $nama,
+                $email,
+                $semesterValid,
+                $tanggal,
+                $jenisPesan,
+                $minat,
+                $prodi,
+                $pesan
+            );
+
+            if ($parameterTerikat && mysqli_stmt_execute($stmt)) {
+                $_SESSION['status_validasi'] = 'Data berhasil disimpan ke database.';
+                unset($_SESSION['form_errors'], $_SESSION['old_input']);
+            } else {
+                $_SESSION['form_errors'] = ['Data gagal disimpan ke database.'];
+                $_SESSION['old_input'] = $oldInput;
+                unset($_SESSION['status_validasi']);
+            }
+
+            mysqli_stmt_close($stmt);
+        }
+    }
+
+    // P12: Post-Redirect-Get mencegah pengiriman POST berulang saat halaman dimuat ulang.
+    header('Location: index.php#contact');
+    exit;
+}
+
+// P12: Ambil flash message dan old input satu kali setelah redirect.
+$formErrors = $_SESSION['form_errors'] ?? [];
+if (!is_array($formErrors)) {
+    $formErrors = [];
+}
+
+$statusValidasi = normalizeFormText($_SESSION['status_validasi'] ?? '');
+
+$oldInput = $_SESSION['old_input'] ?? [];
+if (!is_array($oldInput)) {
+    $oldInput = [];
+}
+
+$oldMinat = $oldInput['minat'] ?? [];
+if (!is_array($oldMinat)) {
+    $oldMinat = [];
+}
+
+unset($_SESSION['form_errors'], $_SESSION['status_validasi'], $_SESSION['old_input']);
+
+// P6: PHP dasar dan pemrograman sisi peladen
+// Bagian 1: Variabel dan konstanta
+$nim = "2611500005";
+$namaMahasiswa = "Enrico Sandra";
+$programStudi = "TI";
+$tahunAkademik = "2026/2027";
+$semester = 1;
+$ipk = null;
+$statusAktif = true;
+$catatanTambahan = null;
+const NAMA_MATA_KULIAH = "Pemrograman Web Dasar";
+const PROFIL_GITHUB = "enricosndr";
+// Bagian 2: Operator
+$batasSemester = 8;
+$sisaSemester = $batasSemester - $semester;
+$semesterValid = $semester >= 1 && $semester <= $batasSemester;
+$statusSemester = ($semesterValid && $statusAktif)
+    ? "Sesuai rentang"
+    : "Perlu diperiksa";
+
+// Bagian 3: Percabangan if-elseif-else
+if ($semester < 3) {
+$keteranganSemester = "Semester awal";
+} elseif ($semester <= 6) {
+$keteranganSemester = "Semester menengah";
+} else {
+$keteranganSemester = "Semester akhir";
+}
+$namaProdi = ($programStudi == "SI") ? "Sistem Informasi" : (($programStudi == "TI") ? "Teknik Informatika" : "Lainnya");
+
+// Bagian 4: Percabangan switch-case-default
+switch ($programStudi) {
+    case "SI":
+        $fokusProgramStudi = "Sistem informasi dan proses bisnis";
+        break;
+    case "TI":
+        $fokusProgramStudi = "Komputasi dan pengembangan perangkat lunak";
+        break;
+    default:
+        $fokusProgramStudi = "Belum ditentukan";
+}
+
+$rencanaKegiatanError = $_SESSION['rencana_kegiatan_error'] ?? '';
+unset($_SESSION['rencana_kegiatan_error']);
+$rencanaKegiatanInput = $_SESSION['rencana_kegiatan_input'] ?? [];
+unset($_SESSION['rencana_kegiatan_input']);
+$rencanaKegiatanData = $_SESSION["rencana"] ?? [];
+if (!is_array($rencanaKegiatanData)) {
+    $rencanaKegiatanData = [];
+}
+
+$labelRencana = [
+    "nama_kegiatan" => "Nama Kegiatan",
+    "kategori_kegiatan" => "Kategori Kegiatan",
+    "status_kegiatan" => "Status Kegiatan",
+    "tanggal_kegiatan" => "Tanggal Pelaksanaan",
+    "lokasi_kegiatan" => "Lokasi Kegiatan",
+    "deskripsi_kegiatan" => "Deskripsi Kegiatan",
+];
+
+$formData = $oldInput;
+?>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Mahasiswa - Pertemuan 12</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <h1>Profil Mahasiswa</h1>
+
+            <button
+                class="nav-toggle"
+                id="navToggle"
+                type="button"
+                aria-label="Buka navigasi"
+                aria-controls="navMenu"
+                aria-expanded="false"
+            >
+                &#9776;
+            </button>
+        </div>
+
+        <nav>
+            <ul id="navMenu">
+                <li><a href="#home">Beranda</a></li>
+                <li><a href="#about">Tentang</a></li>
+                <li><a href="#rencana-kegiatan">Rencana Kegiatan</a></li>
+                <li><a href="#contact">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home">
+            <h2>Selamat Datang</h2>
+            <p>Halo, saya <strong><?php echo $namaMahasiswa; ?></strong>. Saya sedang mempelajari matakuliah
+<strong><?php print NAMA_MATA_KULIAH; ?></strong> pada tahun akademik
+<?php echo $tahunAkademik; ?>.</p>
+            <img src="img/foto-profil.jpg" alt="Foto profil Enrico Sandra">
+        </section>
+
+        <section id="about">
+            <h2>Tentang Saya</h2>
+            <article>
+                <h3>Profil Singkat</h3>
+                <p>Sisa semester hingga batas: <?php echo $sisaSemester; ?></p>
+                <p>Pemeriksaan rentang semester: <?php echo $statusSemester; ?></p>
+                <p>Semester: <?php echo $semester . " (" . $keteranganSemester . ")"; ?></p>
+                <p>IPK: <?php echo $ipk === null ? "Belum tersedia" : number_format($ipk, 2, ",", "."); ?></p>
+                <p>Program Studi: <?php echo $namaProdi . " (" . $programStudi . ")"; ?></p>
+                <p>Status mahasiswa: <?php echo $statusAktif ? "Aktif" : "Tidak aktif"; ?></p>
+                <p>Fokus program studi: <?php echo $fokusProgramStudi; ?></p>
+                <p>Catatan tambahan: <?php echo $catatanTambahan === null ? "Belum ada" : $catatanTambahan; ?></p>
+                <h3>Target Belajar (Perulangan for)</h3>
+                <ol>
+                    <?php
+                    // Perulangan for tanpa array; materi larik dibahas pada P9.
+                    for ($i = 1; $i <= 5; $i++) {
+                        echo "<li>Target belajar ke-" . $i . ": ";
+                        switch ($i) {
+                            case 1:
+                                echo "Memahami sintaks dasar PHP.";
+                                break;
+                            case 2:
+                                echo "Menggunakan variabel dan konstanta.";
+                                break;
+                            case 3:
+                                echo "Menerapkan operator dan percabangan.";
+                                break;
+                            case 4:
+                                echo "Menggunakan perulangan for dan while.";
+                                break;
+                            default:
+                                echo "Belum dipetakan";
+                                break;
+                        }
+                        echo "</li>";
+                    }
+                    ?>
+                </ol>
+
+                <h3>Semester (Perulangan while):</h3>
+                <ol>
+                    <?php
+                    $nomorSemester = 1;
+                    while ($nomorSemester <= 3) {
+                        echo "<li>Semester " . $nomorSemester . "</li>";
+                        $nomorSemester++; // operator penugasan
+                    }
+                    ?>
+                </ol>
+            </article>
+        </section>
+
+        <section id="rencana-kegiatan">
+            <h2>Rencana Kegiatan Mahasiswa</h2>
+            <p>
+                Ada <?= count($daftarKategori) ?> kategori. Kategori pertama:
+                <?= bersihkan($daftarKategori[0]) ?>; kategori terakhir:
+                <?= bersihkan($daftarKategori[count($daftarKategori) - 1]) ?>.
+            </p>
+
+            <?php if ($rencanaKegiatanError !== ''): ?>
+                <p class="form-feedback-error">
+                    <?= bersihkan($rencanaKegiatanError) ?>
+                </p>
+            <?php endif; ?>
+
+            <form id="activityForm"
+                  data-validation="activity"
+                  action="index.php#rencana-kegiatan"
+                  method="post"
+                  novalidate>
+                <input type="hidden" name="form_type" value="rencana_kegiatan">
+                <div class="form-group">
+                    <label for="nama_kegiatan">Nama Kegiatan</label><br>
+                    <input class="input-form" type="text"
+                           id="nama_kegiatan" name="nama_kegiatan"
+                           maxlength="100" required
+                           value="<?= bersihkan((string) ($rencanaKegiatanInput['nama_kegiatan'] ?? '')) ?>">
+                </div>
+
+                <div class="form-group">
+                    <label for="kategori_kegiatan">Kategori Kegiatan</label><br>
+                    <select class="input-form" id="kategori_kegiatan"
+                            name="kategori_kegiatan" required>
+                        <option value="">-- Pilih Kategori --</option>
+                        <?php foreach ($daftarKategori as $kategori): ?>
+                            <option value="<?= bersihkan($kategori) ?>"
+                                <?= (($rencanaKegiatanInput['kategori_kegiatan'] ?? '') === $kategori) ? 'selected' : '' ?>>
+                                <?= bersihkan($kategori) ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="status_kegiatan">Status Kegiatan</label><br>
+                    <select class="input-form" id="status_kegiatan"
+                            name="status_kegiatan" required>
+                        <option value="">-- Pilih Status --</option>
+                        <option value="Belum Dimulai" <?= (($rencanaKegiatanInput['status_kegiatan'] ?? '') === 'Belum Dimulai') ? 'selected' : '' ?>>Belum Dimulai</option>
+                        <option value="Sedang Berjalan" <?= (($rencanaKegiatanInput['status_kegiatan'] ?? '') === 'Sedang Berjalan') ? 'selected' : '' ?>>Sedang Berjalan</option>
+                        <option value="Selesai" <?= (($rencanaKegiatanInput['status_kegiatan'] ?? '') === 'Selesai') ? 'selected' : '' ?>>Selesai</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="tanggal_kegiatan">Tanggal Pelaksanaan</label><br>
+                    <input class="input-form" type="date"
+                           id="tanggal_kegiatan" name="tanggal_kegiatan"
+                           required value="<?= bersihkan((string) ($rencanaKegiatanInput['tanggal_kegiatan'] ?? '')) ?>">
+                </div>
+
+                <div class="form-group">
+                    <label for="lokasi_kegiatan">Lokasi Kegiatan</label><br>
+                    <input class="input-form" type="text"
+                           id="lokasi_kegiatan" name="lokasi_kegiatan"
+                           maxlength="150" required
+                           value="<?= bersihkan((string) ($rencanaKegiatanInput['lokasi_kegiatan'] ?? '')) ?>">
+                </div>
+
+                <div class="form-group">
+                    <label for="deskripsi_kegiatan">Deskripsi Kegiatan</label><br>
+                    <textarea class="input-form" id="deskripsi_kegiatan"
+                              name="deskripsi_kegiatan" maxlength="500"
+                              required><?= bersihkan((string) ($rencanaKegiatanInput['deskripsi_kegiatan'] ?? '')) ?></textarea>
+                </div>
+
+                <button type="submit">Kirim</button>
+                <button type="reset">Batal</button>
+                <p class="form-feedback" data-form-feedback
+                   aria-live="polite"></p>
+            </form>
+
+            <?php if (!empty($rencanaKegiatanData)): ?>
+                <article id="hasilRencana" class="submission-result" aria-live="polite">
+                    <h3>Daftar Rencana Kegiatan</h3>
+                    <?php foreach ($rencanaKegiatanData as $kegiatan): ?>
+                        <?php if (is_array($kegiatan)): ?>
+                            <div class="activity-result-item">
+                                <?php foreach ($labelRencana as $kunci => $label): ?>
+                                    <?php
+                                    $nilaiRencana = $kegiatan[$kunci] ?? "";
+                                    $nilaiRencana = is_scalar($nilaiRencana)
+                                        ? bersihkan((string) $nilaiRencana)
+                                        : "";
+
+                                    if ($kunci === "deskripsi_kegiatan") {
+                                        $nilaiRencana = nl2br($nilaiRencana);
+                                    }
+                                    ?>
+                                    <p><?= tebal($label) ?>: <?= $nilaiRencana ?></p>
+                                <?php endforeach; ?>
+                            </div>
+                        <?php endif; ?>
+                    <?php endforeach; ?>
+                </article>
+            <?php endif; ?>
+        </section>
+
+        <section id="contact">
+            <h2>Kontak</h2>
+            <?php if (count($formErrors) > 0): ?>
+                <ul class="form-feedback-error" role="alert">
+                    <?php foreach ($formErrors as $formError): ?>
+                        <li><?= bersihkan((string) $formError) ?></li>
+                    <?php endforeach; ?>
+                </ul>
+            <?php elseif ($statusValidasi !== ''): ?>
+                <p class="form-feedback-success" role="status">
+                    <?= bersihkan($statusValidasi) ?>
+                </p>
+            <?php endif; ?>
+            <p>
+                Kunjungi
+                <a target="_blank" href="https://github.com/<?= PROFIL_GITHUB ?>">profil GitHub saya</a>
+            </p>
+
+            <form id="contactForm" action="index.php#contact" method="post" data-validation="contact" novalidate>
+                <input type="hidden" name="form_type" value="kontak">
+                <div class="form-group">
+                    <label for="nama">Nama Lengkap</label><br>
+                    <input
+                        class="input-form"
+                        type="text"
+                        id="nama"
+                        name="nama"
+                        placeholder="Masukkan nama lengkap"
+                        minlength="3"
+                        maxlength="50"
+                        required
+                        value="<?= bersihkan((string) ($formData['nama'] ?? '')) ?>"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label><br>
+                    <input
+                        class="input-form"
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="nama@email.com"
+                        required
+                        value="<?= bersihkan((string) ($formData['email'] ?? '')) ?>"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="semester">Semester</label><br>
+                    <input
+                        class="input-form"
+                        type="number"
+                        id="semester"
+                        name="semester"
+                        min="1"
+                        max="14"
+                        required
+                        value="<?= bersihkan((string) ($formData['semester'] ?? '')) ?>"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="tanggal">Tanggal Kunjungan</label><br>
+                    <input
+                        class="input-form"
+                        type="date"
+                        id="tanggal"
+                        name="tanggal"
+                        required
+                        value="<?= bersihkan((string) ($formData['tanggal'] ?? '')) ?>"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <p><strong>Jenis Pesan</strong></p>
+                    <input
+                        type="radio"
+                        id="pertanyaan"
+                        name="jenis_pesan"
+                        value="pertanyaan"
+                        required
+                        <?= (($formData['jenis_pesan'] ?? '') === 'pertanyaan') ? 'checked' : '' ?>
+                    >
+                    <label for="pertanyaan">Pertanyaan</label>
+
+                    <input
+                        type="radio"
+                        id="saran"
+                        name="jenis_pesan"
+                        value="saran"
+                        <?= (($formData['jenis_pesan'] ?? '') === 'saran') ? 'checked' : '' ?>
+                    >
+                    <label for="saran">Saran</label>
+                </div>
+
+                <div class="form-group">
+                    <p><strong>Topik yang Diminati</strong></p>
+                    <input
+                        type="checkbox"
+                        id="minat-html"
+                        name="minat[]"
+                        value="HTML"
+                        <?= in_array('HTML', $oldMinat, true) ? 'checked' : '' ?>
+                    >
+                    <label for="minat-html">HTML</label>
+
+                    <input
+                        type="checkbox"
+                        id="minat-css"
+                        name="minat[]"
+                        value="CSS"
+                        <?= in_array('CSS', $oldMinat, true) ? 'checked' : '' ?>
+                    >
+                    <label for="minat-css">CSS</label>
+                </div>
+
+                <div class="form-group">
+                    <label for="prodi">Program Studi</label><br>
+                    <select
+                        class="input-form"
+                        id="prodi"
+                        name="prodi"
+                        required
+                    >
+                        <option value="">-- Pilih Program Studi --</option>
+                        <option value="SI" <?= (($formData['prodi'] ?? '') === 'SI') ? 'selected' : '' ?>>Sistem Informasi</option>
+                        <option value="BD" <?= (($formData['prodi'] ?? '') === 'BD') ? 'selected' : '' ?>>Bisnis Digital</option>
+                        <option value="TI" <?= (($formData['prodi'] ?? '') === 'TI') ? 'selected' : '' ?>>Teknik Informatika</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="pesan">Pesan</label><br>
+                    <textarea
+                        class="input-form"
+                        id="pesan"
+                        name="pesan"
+                        maxlength="300"
+                        placeholder="Tulis pesan Anda"
+                        required
+                    ><?= bersihkan((string) ($formData['pesan'] ?? '')) ?></textarea>
+                </div>
+
+                <button type="submit">Kirim</button>
+                <button type="reset">Batal</button>
+                <p id="formFeedback"></p>
+            </form>
+
+            <article id="hasilKontak" class="submission-result" aria-live="polite">
+                <h3>Data Kontak dari Basis Data</h3>
+                <?php if (count($dataKontak) > 0): ?>
+                    <?php foreach ($dataKontak as $data): ?>
+                        <section>
+                            <p><strong>ID:</strong> <?= bersihkan($data["id"]); ?></p>
+                            <p><strong>Nama:</strong> <?= bersihkan($data["nama"]); ?></p>
+                            <p><strong>Email:</strong> <?= bersihkan($data["email"]); ?></p>
+                            <p><strong>Semester:</strong> <?= bersihkan($data["semester"]); ?></p>
+                            <p><strong>Tanggal Kunjungan:</strong> <?= bersihkan($data["tanggal"]); ?></p>
+                            <p><strong>Jenis Pesan:</strong> <?= bersihkan($data["jenis_pesan"]); ?></p>
+                            <p><strong>Topik yang Diminati:</strong> <?= bersihkan($data["minat"]); ?></p>
+                            <p><strong>Program Studi:</strong> <?= bersihkan($data["prodi"]); ?></p>
+                            <p><strong>Pesan:</strong> <?= nl2br(bersihkan($data["pesan"])); ?></p>
+                        </section>
+                    <?php endforeach; ?>
+                <?php else: ?>
+                    <p>Belum ada data kontak yang tersimpan.</p>
+                <?php endif; ?>
+                </article>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; <?= date("Y") ?> <?php echo $namaMahasiswa; ?> [<?= $nim ?>]</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
