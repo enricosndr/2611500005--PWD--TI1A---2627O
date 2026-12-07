@@ -32,3 +32,9 @@ Struktur P13 berisi berkas aplikasi P12 beserta `img/foto-profil.jpg`. Direktori
 ## D. Tautan Edit pada data READ
 
 Setiap record kontak sekarang memiliki tautan `Edit` yang mengirim nilai primary key melalui parameter `id` dan mengarah kembali ke bagian `#contact`. Pemeriksaan halaman P13 di localhost menghasilkan tiga tautan dengan ID 3, 2, dan 1 sesuai urutan data; `php -l` juga melaporkan tidak ada kesalahan sintaks. Pada tahap ini tautan hanya membentuk URL; penerimaan parameter ditambahkan pada tahap E.
+
+## E. Penerimaan dan validasi primary key
+
+Parameter `id` diterima sebagai teks, dibersihkan dengan `trim()`, lalu diperiksa memakai `FILTER_VALIDATE_INT` dengan batas minimum 1. Masukan non-string, kosong, nol, negatif, atau bukan bilangan bulat menampilkan pesan ID tidak valid.
+
+Pemeriksaan GET localhost: `id=3` menampilkan pesan valid; `id=abc`, `id[]=3`, `id=-1`, dan `id=0` menampilkan pesan tidak valid. `php -l pertemuan-13/index.php` melaporkan tidak ada kesalahan sintaks. Pengujian ini tidak mengubah data database.

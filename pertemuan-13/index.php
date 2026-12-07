@@ -18,6 +18,29 @@ while ($baris = mysqli_fetch_assoc($hasil)) {
     $dataKontak[] = $baris;
 }
 
+// P13: Menerima dan memvalidasi primary key melalui parameter GET.
+$modeEdit = array_key_exists('id', $_GET);
+$idEdit = null;
+$pesanEdit = '';
+$tipePesanEdit = 'error';
+
+if ($modeEdit) {
+    $idInput = is_string($_GET['id']) ? trim($_GET['id']) : '';
+    $idValid = filter_var(
+        $idInput,
+        FILTER_VALIDATE_INT,
+        ['options' => ['min_range' => 1]]
+    );
+
+    if ($idValid === false) {
+        $pesanEdit = 'ID tidak valid. Gunakan bilangan bulat positif.';
+    } else {
+        $idEdit = $idValid;
+        $pesanEdit = 'ID valid; record siap diambil.';
+        $tipePesanEdit = 'success';
+    }
+}
+
 $daftarKategori = ["Akademik", "Lomba", "Workshop", "Organisasi", "Pengabdian"];
 
 function normalizeFormText($value): string
@@ -543,6 +566,11 @@ $formData = $oldInput;
 
         <section id="contact">
             <h2>Kontak</h2>
+            <?php if ($pesanEdit !== ''): ?>
+                <p class="form-feedback-<?= bersihkan($tipePesanEdit) ?>" role="status">
+                    <?= bersihkan($pesanEdit) ?>
+                </p>
+            <?php endif; ?>
             <?php if (count($formErrors) > 0): ?>
                 <ul class="form-feedback-error" role="alert">
                     <?php foreach ($formErrors as $formError): ?>
