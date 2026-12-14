@@ -224,11 +224,18 @@ Uji edit ID 3 dengan semester `0` menghasilkan redirect kembali ke ID 3. GET ber
 
 - POST UPDATE dengan ID tidak valid menyimpan error, `old_input=[]`, dan `blokir_form=true`, lalu redirect dan berhenti.
 - GET `?id=abc` menampilkan pesan ID tidak valid; GET `?id=999999` menampilkan pesan data tidak ditemukan. Keduanya tidak menyediakan tombol Simpan Perubahan.
-- Pada checkpoint ini form record yang tidak ditemukan masih disembunyikan; J.2 akan menampilkannya tanpa aksi/tombol UPDATE sesuai langkah modul.
+- Form record yang tidak ditemukan ditampilkan tanpa aksi/tombol UPDATE; ID tidak valid diblokir.
 
 ### J.1. Pemisahan aksi tambah dan edit
 
 - Mode tambah mengirim `aksi=tambah` tanpa `id`.
 - Edit ID 3 mengirim `aksi=update` dan `id=3`.
 - Record ID 999999 tidak mengirim aksi atau primary key UPDATE. Pemeriksaan hidden input: sesuai.
+
+### J.2. Form edit hanya dapat diproses untuk record ditemukan
+
+- Edit ID 3 menampilkan data, Simpan Perubahan, dan tautan Batal ke `index.php#contact`.
+- ID 999999 menampilkan pesan dan form tanpa hidden `aksi`/`id` maupun tombol submit.
+- Mode tambah tetap menampilkan Kirim/Batal; ID `abc` tidak menampilkan form.
+- GET keempat kondisi merespons HTTP 200; sintaks PHP lulus.
 

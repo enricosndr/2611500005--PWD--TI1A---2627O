@@ -84,7 +84,7 @@ if ($modeEdit && $idEdit !== null) {
 
 // H.1-H.3: Tampilkan formulir edit hanya untuk record yang ditemukan.
 $recordEditDitemukan = is_array($dataEdit);
-$tampilkanFormKontak = !$modeEdit || $recordEditDitemukan;
+$tampilkanFormKontak = !$modeEdit || $idEdit !== null;
 
 $daftarKategori = ["Akademik", "Lomba", "Workshop", "Organisasi", "Pengabdian"];
 
