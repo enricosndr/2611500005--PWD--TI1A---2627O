@@ -125,3 +125,9 @@ Alur yang diterapkan: formulir edit mengirim POST dengan aksi dan ID; peladen me
 - Kode tetap menggunakan satu blok POST kontak untuk CREATE dan UPDATE.
 - `php -l pertemuan-14/index.php`: lulus. Status pemeriksaan: selesai.
 
+### F.2. Normalisasi data masukan
+
+- Teks dibersihkan dengan `trim()`.
+- Pilihan minat dibatasi menggunakan `in_array()` pada `HTML`/`CSS`; `array_unique()` menghapus duplikasi dan `array_values()` menyusun ulang indeks.
+- Pemeriksaan kode: selesai; uji masukan formulir dijadwalkan setelah seluruh alur POST siap.
+
