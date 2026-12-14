@@ -190,3 +190,7 @@ POST kontak berakhir dengan `header('Location: ...')` lalu `exit`; setelah redir
 
 `$updateGagal` memeriksa aksi UPDATE dan adanya daftar error. Kegagalan kembali ke `index.php?id={id}#contact`; sukses dan CREATE kembali ke `index.php#contact`. Uji ID 3 dengan semester tidak valid diarahkan kembali ke `index.php?id=3#contact`; database tidak berubah.
 
+### H.3. Pemertahanan konteks edit
+
+Semua error UPDATE setelah ID lolos validasi (validasi input, record hilang, gagal prepare, atau gagal execute) mempertahankan ID yang sama pada redirect. Redirect sukses tidak menyertakan ID. Pemeriksaan kode dan uji redirect gagal ID 3: sesuai.
+
