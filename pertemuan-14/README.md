@@ -204,3 +204,7 @@ Sebelum formulir Kontak, `form_errors` ditampilkan lebih dahulu; jika tidak ada 
 - `blokir_form` diambil sebagai boolean sebelum session dihapus; variabel tetap tersedia setelah penghapusan.
 - Uji aksi invalid: flash error tampil pada GET pertama setelah redirect dan tidak berulang pada GET kedua; `php -l pertemuan-14/index.php` lulus.
 
+
+### I.1. Penyimpanan nilai masukan saat gagal
+
+`old_input` disimpan saat validasi gagal, record tidak ditemukan/tidak dapat diperiksa, statement UPDATE gagal disiapkan, atau eksekusi gagal. Uji validasi dan ID tidak ditemukan menampilkan kembali nama yang dikirim setelah redirect; pemeriksaan kode: selesai.
