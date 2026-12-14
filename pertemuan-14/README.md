@@ -90,3 +90,10 @@ Alur yang diterapkan: formulir edit mengirim POST dengan aksi dan ID; peladen me
 - Pemeriksaan dilakukan pada isi `#contactForm`; `php -l pertemuan-14/index.php` lulus.
 - Status: selesai.
 
+### E.1. Pemeriksaan metode permintaan
+
+- `index.php` menjalankan blok pemrosesan formulir hanya saat `$_SERVER['REQUEST_METHOD'] === 'POST'`.
+- Formulir tambah dan edit menggunakan POST; pemuatan halaman GET tetap hanya membaca dan menampilkan data.
+- Pemeriksaan dilakukan pada struktur kode; pemrosesan POST kontak belum diselesaikan pada checkpoint ini.
+- Status: selesai.
+
