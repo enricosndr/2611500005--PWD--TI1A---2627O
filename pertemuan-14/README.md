@@ -138,3 +138,7 @@ Alur yang diterapkan: formulir edit mengirim POST dengan aksi dan ID; peladen me
 - Minat harus memuat setidaknya satu pilihan valid; program studi menerima `SI`, `BD`, atau `TI` agar pilihan P13 `BD` tetap berfungsi; pesan wajib diisi dan maksimal 300 karakter.
 - Validasi yang sama melindungi proses CREATE dan UPDATE; pemeriksaan kode: selesai.
 
+### F.4. Penyusunan nilai masukan
+
+Larik `$oldInput` memuat delapan nilai formulir yang telah dinormalisasi: nama, email, semester, tanggal, jenis pesan, minat, prodi, dan pesan. `semester` memakai teks masukan agar pilihan terakhir dapat dipulihkan; pilihan minat memakai `$minatValid`. Pemeriksaan kode: lengkap.
+
