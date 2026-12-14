@@ -308,7 +308,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $_SESSION['old_input'] = $oldInput;
         unset($_SESSION['status_validasi']);
     } elseif ($aksiForm === 'update') {
-        // P14: Proses UPDATE ditambahkan pada bagian G.
+        // G.1: Memastikan primary key valid menunjuk record yang tersedia.
+        $sqlCek = 'SELECT id FROM tbl_kontak_2611500005 WHERE id = ?';
+        $stmtCek = mysqli_prepare($koneksi, $sqlCek);
+        $recordAda = false;
+
+        if ($stmtCek) {
+            if (mysqli_stmt_bind_param($stmtCek, 'i', $idUpdate)
+                && mysqli_stmt_execute($stmtCek)) {
+                $hasilCek = mysqli_stmt_get_result($stmtCek);
+                $recordAda = $hasilCek && mysqli_num_rows($hasilCek) === 1;
+                if ($hasilCek) {
+                    mysqli_free_result($hasilCek);
+                }
+            }
+            mysqli_stmt_close($stmtCek);
+        }
     } else {
         // Proses CREATE baseline tetap dipertahankan.
         $minat = implode(', ', $minatValid);

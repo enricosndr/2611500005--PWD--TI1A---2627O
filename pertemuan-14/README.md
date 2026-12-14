@@ -149,3 +149,9 @@ Larik `$oldInput` memuat delapan nilai formulir yang telah dinormalisasi: nama, 
 - Uji POST dengan data invalid mengembalikan HTTP 302; GET berikutnya menampilkan pesan validasi dan memulihkan nilai nama. Jumlah record tetap 4.
 - Status: struktur percabangan dan uji validasi gagal selesai; cabang UPDATE akan diisi pada bagian G.
 
+### G.1. Pemeriksaan keberadaan record
+
+- Sebelum UPDATE, `$sqlCek` menjalankan `SELECT id FROM tbl_kontak_2611500005 WHERE id = ?`.
+- `$idUpdate` diikat sebagai integer; hasil diperiksa sebagai satu record, hasil query dibebaskan, dan statement ditutup.
+- Pemeriksaan kode dan `php -l pertemuan-14/index.php`: lulus. Penanganan hasil tidak ditemukan ditambahkan pada G.2.
+
