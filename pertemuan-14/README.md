@@ -111,3 +111,10 @@ Alur yang diterapkan: formulir edit mengirim POST dengan aksi dan ID; peladen me
 - Uji POST dengan `id=abc` diarahkan ke `index.php#contact`; database tidak berubah.
 - Status pemeriksaan struktur dan perilaku: selesai.
 
+### E.4. Urutan penanganan permintaan tidak valid
+
+- Di dalam POST kontak, pemeriksaan metode membungkus proses; aksi divalidasi lebih dahulu, lalu ID divalidasi khusus untuk UPDATE, baru data formulir dibaca.
+- Jalur aksi dan ID tidak valid menyimpan flash error, redirect, dan `exit` sebelum proses data atau penyimpanan.
+- `php -l pertemuan-14/index.php` lulus; uji aksi tidak valid dan ID tidak valid sama-sama tidak mengubah database.
+- Status pemeriksaan: selesai.
+
