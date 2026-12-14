@@ -239,3 +239,10 @@ Uji edit ID 3 dengan semester `0` menghasilkan redirect kembali ke ID 3. GET ber
 - Mode tambah tetap menampilkan Kirim/Batal; ID `abc` tidak menampilkan form.
 - GET keempat kondisi merespons HTTP 200; sintaks PHP lulus.
 
+### J.3. Kondisi penampilan formulir
+
+- Form kontak dibungkus dengan `if (!$blokirForm)`.
+- Uji sementara `$blokirForm = true` menyembunyikan form pada GET; baris uji dihapus, dan form kembali tampil pada kondisi normal.
+- Aksi invalid menyembunyikan form pada satu GET setelah redirect; GET berikutnya kembali menampilkan form setelah session dibersihkan.
+- `php -l pertemuan-14/index.php`: lulus. Baris uji sementara tidak ada pada kode akhir.
+

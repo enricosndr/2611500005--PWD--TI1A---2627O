@@ -84,7 +84,6 @@ if ($modeEdit && $idEdit !== null) {
 
 // H.1-H.3: Tampilkan formulir edit hanya untuk record yang ditemukan.
 $recordEditDitemukan = is_array($dataEdit);
-$tampilkanFormKontak = !$modeEdit || $idEdit !== null;
 
 $daftarKategori = ["Akademik", "Lomba", "Workshop", "Organisasi", "Pengabdian"];
 
@@ -754,11 +753,7 @@ $minatForm = array_values(array_unique($minatForm));
                 <a target="_blank" href="https://github.com/<?= PROFIL_GITHUB ?>">profil GitHub saya</a>
             </p>
 
-            <?php if (!$tampilkanFormKontak): ?>
-                <p class="form-feedback-error" role="alert">
-                    Formulir edit tidak ditampilkan karena ID tidak valid atau record tidak ditemukan.
-                </p>
-            <?php else: ?>
+            <?php if (!$blokirForm): ?>
             <h3 class="contact-form-title"><?= $modeEdit ? 'Edit Data Kontak' : 'Tambah Data Kontak' ?></h3>
             <form id="contactForm" class="js-contact-form <?= $modeEdit ? 'form-edit' : 'form-tambah' ?>"
                 <?= !$modeEdit ? 'data-validation="contact"' : '' ?>
