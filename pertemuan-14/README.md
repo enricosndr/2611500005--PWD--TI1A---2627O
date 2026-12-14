@@ -208,3 +208,7 @@ Sebelum formulir Kontak, `form_errors` ditampilkan lebih dahulu; jika tidak ada 
 ### I.1. Penyimpanan nilai masukan saat gagal
 
 `old_input` disimpan saat validasi gagal, record tidak ditemukan/tidak dapat diperiksa, statement UPDATE gagal disiapkan, atau eksekusi gagal. Uji validasi dan ID tidak ditemukan menampilkan kembali nama yang dikirim setelah redirect; pemeriksaan kode: selesai.
+
+### I.2. Pengambilan nilai masukan dari session
+
+`$oldInput` dan `$hasOldInput` dibaca sebelum `unset($_SESSION['old_input'])`; seluruh nilai sementara dihapus setelah dibaca. Pemeriksaan urutan kode: sesuai.
