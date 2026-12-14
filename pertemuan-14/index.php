@@ -431,8 +431,15 @@ $oldInput = $_SESSION['old_input'] ?? [];
 if (!is_array($oldInput)) {
     $oldInput = [];
 }
+$hasOldInput = isset($_SESSION['old_input']);
+$blokirForm = ($_SESSION['blokir_form'] ?? false) === true;
 
-unset($_SESSION['form_errors'], $_SESSION['status_validasi'], $_SESSION['old_input']);
+unset(
+    $_SESSION['form_errors'],
+    $_SESSION['status_validasi'],
+    $_SESSION['old_input'],
+    $_SESSION['blokir_form']
+);
 
 // P6: PHP dasar dan pemrograman sisi peladen
 // Bagian 1: Variabel dan konstanta

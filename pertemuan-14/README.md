@@ -198,3 +198,9 @@ Semua error UPDATE setelah ID lolos validasi (validasi input, record hilang, gag
 
 Sebelum formulir Kontak, `form_errors` ditampilkan lebih dahulu; jika tidak ada error, `status_validasi` ditampilkan sebagai keberhasilan. Keduanya di-escape dengan `bersihkan()`. Uji validasi gagal menampilkan pesan error setelah redirect; posisi pesan sesuai.
 
+### H.5. Pengelolaan session PRG
+
+- Pesan error, status sukses, dan `old_input` diambil sebelum `unset()`; `$hasOldInput` dicatat sebelum nilai dihapus.
+- `blokir_form` diambil sebagai boolean sebelum session dihapus; variabel tetap tersedia setelah penghapusan.
+- Uji aksi invalid: flash error tampil pada GET pertama setelah redirect dan tidak berulang pada GET kedua; `php -l pertemuan-14/index.php` lulus.
+
