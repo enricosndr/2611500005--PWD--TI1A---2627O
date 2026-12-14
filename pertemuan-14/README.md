@@ -182,3 +182,7 @@ Kueri dijalankan hanya setelah binding berhasil. Keberhasilan menyimpan pesan st
 - Keberhasilan menyimpan flash status dan menghapus nilai lama; statement ditutup. INSERT CREATE tetap dipertahankan pada cabang `else`.
 - `php -l pertemuan-14/index.php`: lulus. Uji integrasi dilakukan setelah PRG dan pemulihan formulir selesai.
 
+### H.1. Pola Post-Redirect-Get
+
+POST kontak berakhir dengan `header('Location: ...')` lalu `exit`; setelah redirect, peramban memuat halaman dengan GET sehingga refresh tidak mengirim ulang POST. CREATE dan form aktivitas P13 tetap memakai PRG. Pemeriksaan struktur: selesai.
+
