@@ -194,3 +194,7 @@ POST kontak berakhir dengan `header('Location: ...')` lalu `exit`; setelah redir
 
 Semua error UPDATE setelah ID lolos validasi (validasi input, record hilang, gagal prepare, atau gagal execute) mempertahankan ID yang sama pada redirect. Redirect sukses tidak menyertakan ID. Pemeriksaan kode dan uji redirect gagal ID 3: sesuai.
 
+### H.4. Penampilan flash message
+
+Sebelum formulir Kontak, `form_errors` ditampilkan lebih dahulu; jika tidak ada error, `status_validasi` ditampilkan sebagai keberhasilan. Keduanya di-escape dengan `bersihkan()`. Uji validasi gagal menampilkan pesan error setelah redirect; posisi pesan sesuai.
+
