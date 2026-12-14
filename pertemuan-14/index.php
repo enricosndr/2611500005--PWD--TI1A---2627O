@@ -194,6 +194,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 
+    // P14: Memvalidasi primary key sebelum proses UPDATE.
+    if ($aksiForm === 'update') {
+        $idInput = is_string($_POST['id'] ?? null) ? trim($_POST['id']) : '';
+        $idUpdate = filter_var(
+            $idInput,
+            FILTER_VALIDATE_INT,
+            ['options' => ['min_range' => 1]]
+        );
+
+        if ($idUpdate === false) {
+            $_SESSION['form_errors'] = ['ID data tidak valid. Perubahan tidak dapat disimpan.'];
+            $_SESSION['old_input'] = [];
+            $_SESSION['blokir_form'] = true;
+            header('Location: index.php#contact');
+            exit;
+        }
+    }
+
     // P12: Normalisasi data formulir.
     $nama = normalizeFormText($_POST['nama'] ?? null);
     $email = normalizeFormText($_POST['email'] ?? null);

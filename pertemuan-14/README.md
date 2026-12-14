@@ -104,3 +104,10 @@ Alur yang diterapkan: formulir edit mengirim POST dengan aksi dan ID; peladen me
 - Uji POST dengan aksi `hapus` menerima HTTP 302 ke `index.php#contact`; jumlah record tetap 4.
 - `php -l pertemuan-14/index.php`: lulus. Status: selesai.
 
+### E.3. Validasi primary key UPDATE
+
+- Primary key hanya diperiksa pada aksi `update`; input harus berupa string yang setelah `trim()` lolos `FILTER_VALIDATE_INT` dengan minimum 1.
+- ID tidak valid menyimpan pesan kesalahan, mengosongkan `old_input`, mengaktifkan `blokir_form`, redirect, lalu menjalankan `exit`.
+- Uji POST dengan `id=abc` diarahkan ke `index.php#contact`; database tidak berubah.
+- Status pemeriksaan struktur dan perilaku: selesai.
+
