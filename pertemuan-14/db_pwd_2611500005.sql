@@ -42,7 +42,7 @@ CREATE TABLE `tbl_kontak_2611500005` (
 
 LOCK TABLES `tbl_kontak_2611500005` WRITE;
 /*!40000 ALTER TABLE `tbl_kontak_2611500005` DISABLE KEYS */;
-INSERT INTO `tbl_kontak_2611500005` VALUES (1,'Andi','andi@example.com',2,'2026-11-15','pertanyaan','HTML, CSS','TI','Saya ingin belajar pemrograman web.'),(2,'Uji P12 Enrico','uji-p12-20261205@example.test',5,'2026-12-05','saran','HTML, CSS','TI','Record uji CREATE P12.'),(3,'Uji P12 Final','uji-p12-final-20261205@example.test',5,'2026-12-05','saran','HTML, CSS','TI','Verifikasi INSERT dan PRG P12.'),(4,'sakoo','sssssssssss6@gmail.com',3,'2026-12-21','pertanyaan','CSS','SI','wwwwwwwwwwwwwqnjeng');
+INSERT INTO `tbl_kontak_2611500005` VALUES (1,'Andi','andi@example.com',2,'2026-11-15','pertanyaan','HTML, CSS','TI','Saya ingin belajar pemrograman web.'),(2,'Uji P12 Enrico','uji-p12-20261205@example.test',5,'2026-12-05','saran','HTML, CSS','TI','Record uji CREATE P12.'),(3,'Uji P14 UPDATE','uji-p14-update@example.test',6,'2026-12-12','pertanyaan','HTML, CSS','TI','Record uji P14; UPDATE dan READ terverifikasi.'),(4,'sakoo','sssssssssss6@gmail.com',3,'2026-12-21','pertanyaan','CSS','SI','wwwwwwwwwwwwwqnjeng');
 /*!40000 ALTER TABLE `tbl_kontak_2611500005` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -55,4 +55,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-13 17:32:03
+-- Dump completed on 2026-12-13 18:50:17

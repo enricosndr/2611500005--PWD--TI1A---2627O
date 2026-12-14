@@ -246,3 +246,21 @@ Uji edit ID 3 dengan semester `0` menghasilkan redirect kembali ke ID 3. GET ber
 - Aksi invalid menyembunyikan form pada satu GET setelah redirect; GET berikutnya kembali menampilkan form setelah session dibersihkan.
 - `php -l pertemuan-14/index.php`: lulus. Baris uji sementara tidak ada pada kode akhir.
 
+### J.4. Verifikasi hasil UPDATE melalui READ
+
+- Record uji: ID 3; sebelum: `Uji P12 Final`; sesudah: `Uji P14 UPDATE`.
+- POST valid merespons HTTP 302 ke `index.php#contact`; GET berikutnya merespons HTTP 200, menampilkan flash keberhasilan, dan READ menampilkan nilai baru.
+- Database tetap memiliki 4 record; record ID 1, 2, dan 4 tidak berubah.
+- Hasil pengujian: berhasil. Atribut yang diverifikasi: nama, email, semester, tanggal, jenis pesan, minat, prodi, dan pesan.
+
+## K. Hasil akhir P14
+
+- Form edit memproses POST dengan validasi aksi, primary key, dan delapan nilai masukan.
+- UPDATE satu tabel memakai MySQLi Prepared Statement; CREATE/READ tetap tersedia.
+- PRG, flash message, pemulihan nilai, penanganan ID tidak valid/record hilang, dan pemblokiran form sudah diperiksa.
+- README mencatat implementasi dan hasil pemeriksaan aktual tiap tahap.
+- `db_pwd_2611500005.sql` diekspor dari basis data `db_pwd_2611500005` setelah uji UPDATE dan memuat struktur tabel serta data terbaru.
+- Seluruh perubahan P14 direkam dalam 38 commit dan dipush ke `main`.
+- Repo untuk pengumpulan: https://github.com/enricosndr/2611500005--PWD--TI1A---2627O
+- Batas P14: DELETE dan pengelolaan lebih dari satu tabel tidak diterapkan.
+
