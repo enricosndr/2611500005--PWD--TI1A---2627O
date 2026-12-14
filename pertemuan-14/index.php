@@ -307,7 +307,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $_SESSION['form_errors'] = $errors;
         $_SESSION['old_input'] = $oldInput;
         unset($_SESSION['status_validasi']);
+    } elseif ($aksiForm === 'update') {
+        // P14: Proses UPDATE ditambahkan pada bagian G.
     } else {
+        // Proses CREATE baseline tetap dipertahankan.
         $minat = implode(', ', $minatValid);
         $sqlInsert = 'INSERT INTO tbl_kontak_2611500005
             (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan)

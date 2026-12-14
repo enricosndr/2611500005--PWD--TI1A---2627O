@@ -142,3 +142,10 @@ Alur yang diterapkan: formulir edit mengirim POST dengan aksi dan ID; peladen me
 
 Larik `$oldInput` memuat delapan nilai formulir yang telah dinormalisasi: nama, email, semester, tanggal, jenis pesan, minat, prodi, dan pesan. `semester` memakai teks masukan agar pilihan terakhir dapat dipulihkan; pilihan minat memakai `$minatValid`. Pemeriksaan kode: lengkap.
 
+### F.5. Penanganan kesalahan validasi
+
+- Jika `$errors` berisi kesalahan, aplikasi menyimpan pesan ke `form_errors`, seluruh nilai ke `old_input`, dan menghapus status validasi lama.
+- Pemrosesan penyimpanan hanya berlangsung saat tidak ada kesalahan. Cabang UPDATE disiapkan; INSERT CREATE tetap berada pada cabang terpisah.
+- Uji POST dengan data invalid mengembalikan HTTP 302; GET berikutnya menampilkan pesan validasi dan memulihkan nilai nama. Jumlah record tetap 4.
+- Status: struktur percabangan dan uji validasi gagal selesai; cabang UPDATE akan diisi pada bagian G.
+
