@@ -46,3 +46,11 @@ Pekerjaan dilakukan pada salinan di `pertemuan-14/`. Direktori sumber `pertemuan
 - `php -l pertemuan-14/index.php`: tidak ada kesalahan sintaks pada salinan baseline.
 - Status pemeriksaan: berhasil.
 
+### B.3. Pemeriksaan basis data dan tabel kontak
+
+- Basis data: `db_pwd_2611500005`; tabel: `tbl_kontak_2611500005`.
+- Atribut `id` bertipe `INT`, merupakan primary key, dan menggunakan `AUTO_INCREMENT`.
+- Delapan kolom kontak (`nama`, `email`, `semester`, `tanggal`, `jenis_pesan`, `minat`, `prodi`, `pesan`) tersedia dengan tipe yang sesuai ekspor P13.
+- Database berisi 4 record dengan ID 1, 2, 3, dan 4. ID 3 (`Uji P12 Final`) dipilih sebagai record uji P14 agar data profil ID 1 dan record pengguna ID 4 tidak disentuh.
+- Status pemeriksaan: berhasil.
+
