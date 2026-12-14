@@ -74,3 +74,11 @@ Alur yang diterapkan: formulir edit mengirim POST dengan aksi dan ID; peladen me
 - `php -l pertemuan-14/index.php`: lulus. Aksi dan ID tersembunyi serta pemrosesan UPDATE ditambahkan pada tahap berikutnya.
 - Status: selesai.
 
+### D.3. Aksi formulir dan primary key
+
+- Formulir tambah mengirim `form_type=kontak` dan `aksi=tambah`; primary key tidak dikirim.
+- Formulir edit untuk ID 3 mengirim `form_type=kontak`, `aksi=update`, dan `id=3` sebagai input tersembunyi.
+- Semua nilai hidden diperiksa dari HTML respons localhost; `id` di-escape melalui `bersihkan()`.
+- `php -l pertemuan-14/index.php`: lulus.
+- Status: selesai.
+

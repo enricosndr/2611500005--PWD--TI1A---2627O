@@ -657,8 +657,12 @@ $minatForm = array_values(array_unique($minatForm));
             <form id="contactForm" class="js-contact-form <?= $modeEdit ? 'form-edit' : 'form-tambah' ?>"
                 <?= !$modeEdit ? 'data-validation="contact"' : '' ?>
                 action="index.php" method="post" novalidate>
-                <?php if (!$modeEdit): ?>
-                    <input type="hidden" name="form_type" value="kontak">
+                <input type="hidden" name="form_type" value="kontak">
+                <?php if ($modeEdit && $recordEditDitemukan): ?>
+                    <input type="hidden" name="aksi" value="update">
+                    <input type="hidden" name="id" value="<?= bersihkan((string) $dataEdit['id']) ?>">
+                <?php elseif (!$modeEdit): ?>
+                    <input type="hidden" name="aksi" value="tambah">
                 <?php endif; ?>
                 <div class="form-group">
                     <label for="nama">Nama Lengkap</label><br>
