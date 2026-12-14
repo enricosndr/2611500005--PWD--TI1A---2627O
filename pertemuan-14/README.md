@@ -82,3 +82,11 @@ Alur yang diterapkan: formulir edit mengirim POST dengan aksi dan ID; peladen me
 - `php -l pertemuan-14/index.php`: lulus.
 - Status: selesai.
 
+### D.4. Pemisahan tombol formulir tambah dan edit
+
+- Mode tambah menampilkan tombol Kirim dan Batal.
+- Mode edit untuk record ID 3 menampilkan Simpan Perubahan dan tautan Batal ke `index.php#contact`.
+- Pada baseline tahap ini, ID yang tidak ditemukan belum menampilkan formulir; tombol Simpan Perubahan juga tidak tersedia. Penanganan tampilan record yang tidak ditemukan diperiksa lagi pada J.2.
+- Pemeriksaan dilakukan pada isi `#contactForm`; `php -l pertemuan-14/index.php` lulus.
+- Status: selesai.
+
