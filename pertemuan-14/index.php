@@ -113,12 +113,6 @@ $pesanKesalahanKegiatan = '';
 $pesanKesalahan = '';
 $formType = normalizeFormText($_POST['form_type'] ?? '');
 
-// P13: Jangan izinkan POST mode edit menyimpan data sebelum materi P14.
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && $modeEdit) {
-    http_response_code(405);
-    exit('Formulir edit hanya menampilkan data pada P13.');
-}
-
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($formType === 'rencana_kegiatan') {
         if ($namaKegiatan === '') {
@@ -406,11 +400,6 @@ $labelRencana = [
 
 // G.1: Pisahkan sumber nilai awal formulir tambah dan formulir edit.
 $nilaiForm = ($modeEdit && is_array($dataEdit)) ? $dataEdit : $oldInput;
-$contactFormAction = 'index.php';
-if ($modeEdit) {
-    $contactFormAction .= '?id=' . (int) ($idEdit ?? 0);
-}
-$contactFormAction .= '#contact';
 
 // G.2: Ubah kolom minat menjadi larik topik untuk prefill checkbox.
 $minatTersimpan = $nilaiForm['minat'] ?? [];
@@ -665,7 +654,9 @@ $minatForm = array_values(array_unique($minatForm));
                 </p>
             <?php else: ?>
             <h3 class="contact-form-title"><?= $modeEdit ? 'Edit Data Kontak' : 'Tambah Data Kontak' ?></h3>
-            <form id="contactForm" action="<?= bersihkan($contactFormAction) ?>" method="post" data-validation="<?= $modeEdit ? 'read-only' : 'contact' ?>" novalidate>
+            <form id="contactForm" class="js-contact-form <?= $modeEdit ? 'form-edit' : 'form-tambah' ?>"
+                <?= !$modeEdit ? 'data-validation="contact"' : '' ?>
+                action="index.php" method="post" novalidate>
                 <?php if (!$modeEdit): ?>
                     <input type="hidden" name="form_type" value="kontak">
                 <?php endif; ?>
@@ -680,7 +671,6 @@ $minatForm = array_values(array_unique($minatForm));
                         minlength="3"
                         maxlength="50"
                         required
-                        <?= $modeEdit ? 'readonly' : '' ?>
                         value="<?= bersihkan((string) ($nilaiForm['nama'] ?? '')) ?>"
                     >
                 </div>
@@ -694,7 +684,6 @@ $minatForm = array_values(array_unique($minatForm));
                         name="email"
                         placeholder="nama@email.com"
                         required
-                        <?= $modeEdit ? 'readonly' : '' ?>
                         value="<?= bersihkan((string) ($nilaiForm['email'] ?? '')) ?>"
                     >
                 </div>
@@ -709,7 +698,6 @@ $minatForm = array_values(array_unique($minatForm));
                         min="1"
                         max="14"
                         required
-                        <?= $modeEdit ? 'readonly' : '' ?>
                         value="<?= bersihkan((string) ($nilaiForm['semester'] ?? '')) ?>"
                     >
                 </div>
@@ -722,7 +710,6 @@ $minatForm = array_values(array_unique($minatForm));
                         id="tanggal"
                         name="tanggal"
                         required
-                        <?= $modeEdit ? 'readonly' : '' ?>
                         value="<?= bersihkan((string) ($nilaiForm['tanggal'] ?? '')) ?>"
                     >
                 </div>
@@ -736,7 +723,6 @@ $minatForm = array_values(array_unique($minatForm));
                         value="pertanyaan"
                         required
                         <?= (($nilaiForm['jenis_pesan'] ?? '') === 'pertanyaan') ? 'checked' : '' ?>
-                        <?= $modeEdit ? 'disabled' : '' ?>
                     >
                     <label for="pertanyaan">Pertanyaan</label>
 
@@ -746,7 +732,6 @@ $minatForm = array_values(array_unique($minatForm));
                         name="jenis_pesan"
                         value="saran"
                         <?= (($nilaiForm['jenis_pesan'] ?? '') === 'saran') ? 'checked' : '' ?>
-                        <?= $modeEdit ? 'disabled' : '' ?>
                     >
                     <label for="saran">Saran</label>
                 </div>
@@ -759,7 +744,6 @@ $minatForm = array_values(array_unique($minatForm));
                         name="minat[]"
                         value="HTML"
                         <?= in_array('HTML', $minatForm, true) ? 'checked' : '' ?>
-                        <?= $modeEdit ? 'disabled' : '' ?>
                     >
                     <label for="minat-html">HTML</label>
 
@@ -769,7 +753,6 @@ $minatForm = array_values(array_unique($minatForm));
                         name="minat[]"
                         value="CSS"
                         <?= in_array('CSS', $minatForm, true) ? 'checked' : '' ?>
-                        <?= $modeEdit ? 'disabled' : '' ?>
                     >
                     <label for="minat-css">CSS</label>
                 </div>
@@ -781,7 +764,6 @@ $minatForm = array_values(array_unique($minatForm));
                         id="prodi"
                         name="prodi"
                         required
-                        <?= $modeEdit ? 'disabled' : '' ?>
                     >
                         <option value="">-- Pilih Program Studi --</option>
                         <option value="SI" <?= (($nilaiForm['prodi'] ?? '') === 'SI') ? 'selected' : '' ?>>Sistem Informasi</option>
@@ -799,7 +781,6 @@ $minatForm = array_values(array_unique($minatForm));
                         maxlength="300"
                         placeholder="Tulis pesan Anda"
                         required
-                        <?= $modeEdit ? 'readonly' : '' ?>
                     ><?= bersihkan((string) ($nilaiForm['pesan'] ?? '')) ?></textarea>
                 </div>
 

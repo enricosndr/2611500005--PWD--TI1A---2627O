@@ -66,3 +66,11 @@ Alur yang diterapkan: formulir edit mengirim POST dengan aksi dan ID; peladen me
 - Baseline ini tidak memakai `onsubmit="return false;"`; pengiriman edit dibatasi oleh guard HTTP 405 di PHP. Tahap berikutnya menghapus guard tersebut dan mengaktifkan pengiriman POST untuk P14.
 - Pemeriksaan: selesai.
 
+### D.2. Mengaktifkan pengiriman formulir edit
+
+- Elemen `#contactForm` kini menggunakan `method="post"`, `action="index.php"`, kelas `form-edit`/`form-tambah`, dan atribut validasi JavaScript hanya untuk mode tambah.
+- Guard HTTP 405 P13 dihapus. Kontrol edit yang sebelumnya `readonly` atau `disabled` kini dapat dikirim melalui POST.
+- GET `?id=3` masih memprefill record dan menampilkan form edit yang dapat diubah; tidak ada kontrol `readonly`/`disabled`.
+- `php -l pertemuan-14/index.php`: lulus. Aksi dan ID tersembunyi serta pemrosesan UPDATE ditambahkan pada tahap berikutnya.
+- Status: selesai.
+
