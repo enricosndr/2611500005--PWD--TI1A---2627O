@@ -97,3 +97,10 @@ Alur yang diterapkan: formulir edit mengirim POST dengan aksi dan ID; peladen me
 - Pemeriksaan dilakukan pada struktur kode; pemrosesan POST kontak belum diselesaikan pada checkpoint ini.
 - Status: selesai.
 
+### E.2. Pemeriksaan aksi formulir
+
+- Nilai aksi dibaca dari `$_POST['aksi']`; hanya `tambah` dan `update` yang diterima.
+- Aksi lain menyimpan pesan kesalahan, mengaktifkan `blokir_form`, lalu mengarahkan ke `index.php#contact` dan menghentikan pemrosesan.
+- Uji POST dengan aksi `hapus` menerima HTTP 302 ke `index.php#contact`; jumlah record tetap 4.
+- `php -l pertemuan-14/index.php`: lulus. Status: selesai.
+
