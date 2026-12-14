@@ -163,3 +163,7 @@ Larik `$oldInput` memuat delapan nilai formulir yang telah dinormalisasi: nama, 
 - Uji POST valid untuk ID 999999 menghasilkan HTTP 302, pesan record tidak tersedia dan nilai masukan tampil setelah redirect; jumlah record tetap 4.
 - Kueri telah diperiksa; persiapan statement ditambahkan pada G.3.
 
+
+### G.3. Persiapan kueri UPDATE
+
+Statement `$stmtUpdate` disiapkan dengan `mysqli_prepare($koneksi, $sqlUpdate)` setelah kueri UPDATE disusun. Pemeriksaan sintaks PHP lulus; parameter diikat pada G.4.
