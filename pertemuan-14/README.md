@@ -226,3 +226,9 @@ Uji edit ID 3 dengan semester `0` menghasilkan redirect kembali ke ID 3. GET ber
 - GET `?id=abc` menampilkan pesan ID tidak valid; GET `?id=999999` menampilkan pesan data tidak ditemukan. Keduanya tidak menyediakan tombol Simpan Perubahan.
 - Pada checkpoint ini form record yang tidak ditemukan masih disembunyikan; J.2 akan menampilkannya tanpa aksi/tombol UPDATE sesuai langkah modul.
 
+### J.1. Pemisahan aksi tambah dan edit
+
+- Mode tambah mengirim `aksi=tambah` tanpa `id`.
+- Edit ID 3 mengirim `aksi=update` dan `id=3`.
+- Record ID 999999 tidak mengirim aksi atau primary key UPDATE. Pemeriksaan hidden input: sesuai.
+
