@@ -175,3 +175,10 @@ Sembilan placeholder diikat berurutan dengan tipe `ssisssssi`: delapan kolom dat
 
 Kueri dijalankan hanya setelah binding berhasil. Keberhasilan menyimpan pesan status dan menghapus error/old input; kegagalan menyimpan error dan nilai masukan; statement ditutup setelah dipakai. Uji simpan ditunda sampai PRG dan pemulihan formulir selesai.
 
+### G.6. Penanganan hasil dan kegagalan UPDATE
+
+- Record tidak ditemukan atau tidak dapat diperiksa: pesan error dan `$oldInput` disimpan, status lama dihapus.
+- Gagal menyiapkan UPDATE: pesan khusus dan `$oldInput` disimpan; kegagalan binding/eksekusi juga menyimpan error dan nilai masukan.
+- Keberhasilan menyimpan flash status dan menghapus nilai lama; statement ditutup. INSERT CREATE tetap dipertahankan pada cabang `else`.
+- `php -l pertemuan-14/index.php`: lulus. Uji integrasi dilakukan setelah PRG dan pemulihan formulir selesai.
+

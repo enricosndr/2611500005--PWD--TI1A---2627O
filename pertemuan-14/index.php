@@ -328,6 +328,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!$recordAda) {
             $_SESSION['form_errors'] = ['Data yang akan diubah tidak ditemukan atau tidak dapat diperiksa.'];
             $_SESSION['old_input'] = $oldInput;
+            unset($_SESSION['status_validasi']);
         } else {
             $minat = implode(', ', $minatValid);
             $sqlUpdate = 'UPDATE tbl_kontak_2611500005
@@ -360,6 +361,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
 
                 mysqli_stmt_close($stmtUpdate);
+            } else {
+                $_SESSION['form_errors'] = ['Kueri UPDATE gagal disiapkan.'];
+                $_SESSION['old_input'] = $oldInput;
+                unset($_SESSION['status_validasi']);
             }
         }
     } else {
