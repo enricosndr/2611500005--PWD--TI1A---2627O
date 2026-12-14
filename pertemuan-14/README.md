@@ -131,3 +131,10 @@ Alur yang diterapkan: formulir edit mengirim POST dengan aksi dan ID; peladen me
 - Pilihan minat dibatasi menggunakan `in_array()` pada `HTML`/`CSS`; `array_unique()` menghapus duplikasi dan `array_values()` menyusun ulang indeks.
 - Pemeriksaan kode: selesai; uji masukan formulir dijadwalkan setelah seluruh alur POST siap.
 
+### F.3. Validasi sisi peladen
+
+- Nama 3-50 karakter; email valid dan maksimal 255 karakter; semester bilangan bulat 1-14.
+- Tanggal memakai format `YYYY-MM-DD` dan validasi kalender; jenis pesan `pertanyaan`/`saran`.
+- Minat harus memuat setidaknya satu pilihan valid; program studi menerima `SI`, `BD`, atau `TI` agar pilihan P13 `BD` tetap berfungsi; pesan wajib diisi dan maksimal 300 karakter.
+- Validasi yang sama melindungi proses CREATE dan UPDATE; pemeriksaan kode: selesai.
+
