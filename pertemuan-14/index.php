@@ -433,6 +433,9 @@ if (!is_array($oldInput)) {
 }
 $hasOldInput = isset($_SESSION['old_input']);
 $blokirForm = ($_SESSION['blokir_form'] ?? false) === true;
+if ($modeEdit && $idEdit === null) {
+    $blokirForm = true;
+}
 
 unset(
     $_SESSION['form_errors'],

@@ -220,3 +220,9 @@ Sebelum formulir Kontak, `form_errors` ditampilkan lebih dahulu; jika tidak ada 
 
 Uji edit ID 3 dengan semester `0` menghasilkan redirect kembali ke ID 3. GET berikutnya memulihkan nama, email, semester, tanggal, radio jenis pesan, checkbox minat, program studi, dan pesan sesuai POST terakhir. Semua 8 pemeriksaan lulus; validasi gagal sehingga record tidak berubah.
 
+### I.5. Primary key tidak valid dan record tidak ditemukan
+
+- POST UPDATE dengan ID tidak valid menyimpan error, `old_input=[]`, dan `blokir_form=true`, lalu redirect dan berhenti.
+- GET `?id=abc` menampilkan pesan ID tidak valid; GET `?id=999999` menampilkan pesan data tidak ditemukan. Keduanya tidak menyediakan tombol Simpan Perubahan.
+- Pada checkpoint ini form record yang tidak ditemukan masih disembunyikan; J.2 akan menampilkannya tanpa aksi/tombol UPDATE sesuai langkah modul.
+
