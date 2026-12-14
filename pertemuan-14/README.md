@@ -167,3 +167,7 @@ Larik `$oldInput` memuat delapan nilai formulir yang telah dinormalisasi: nama, 
 ### G.3. Persiapan kueri UPDATE
 
 Statement `$stmtUpdate` disiapkan dengan `mysqli_prepare($koneksi, $sqlUpdate)` setelah kueri UPDATE disusun. Pemeriksaan sintaks PHP lulus; parameter diikat pada G.4.
+
+### G.4. Pengikatan parameter UPDATE
+
+Sembilan placeholder diikat berurutan dengan tipe `ssisssssi`: delapan kolom data, lalu `$idUpdate`. Urutan nama variabel sesuai dengan `SET` dan `WHERE id = ?`. Pemeriksaan sintaks dan jumlah placeholder: lulus.

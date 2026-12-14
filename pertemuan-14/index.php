@@ -335,6 +335,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     minat = ?, prodi = ?, pesan = ?
                 WHERE id = ?';
             $stmtUpdate = mysqli_prepare($koneksi, $sqlUpdate);
+            if ($stmtUpdate) {
+                $parameterTerikat = mysqli_stmt_bind_param(
+                    $stmtUpdate,
+                    'ssisssssi',
+                    $nama,
+                    $email,
+                    $semesterValid,
+                    $tanggal,
+                    $jenisPesan,
+                    $minat,
+                    $prodi,
+                    $pesan,
+                    $idUpdate
+                );
+            }
         }
     } else {
         // Proses CREATE baseline tetap dipertahankan.
