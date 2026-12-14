@@ -27,3 +27,13 @@ Pekerjaan dilakukan pada salinan di `pertemuan-14/`. Direktori sumber `pertemuan
 - Perubahan kode: belum dilakukan pada tahap ini.
 - Status: selesai.
 
+### B.1. Pemeriksaan artefak P13
+
+- Direktori sumber: `pertemuan-13/`; berkas sumber tidak diubah.
+- Apache dan MySQL Laragon berjalan; aplikasi merespons melalui localhost.
+- GET halaman P13 tanpa ID: HTTP 200; formulir tambah dan data READ tampil.
+- GET `?id=1`: HTTP 200; formulir edit menampilkan record ID 1 (Andi).
+- GET `?id=999999` dan `?id=abc`: HTTP 200 dengan pesan kondisi tidak valid/tidak ditemukan; formulir edit tidak ditampilkan.
+- Pemeriksaan dilakukan hanya melalui GET; tidak membuat record atau mengirim perubahan dari P13.
+- Status pemeriksaan: berhasil.
+
