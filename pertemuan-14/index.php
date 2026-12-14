@@ -501,8 +501,8 @@ $labelRencana = [
     "deskripsi_kegiatan" => "Deskripsi Kegiatan",
 ];
 
-// G.1: Pisahkan sumber nilai awal formulir tambah dan formulir edit.
-$nilaiForm = ($modeEdit && is_array($dataEdit)) ? $dataEdit : $oldInput;
+// I.3: Utamakan masukan terakhir jika POST sebelumnya gagal.
+$nilaiForm = ($recordEditDitemukan && !$hasOldInput) ? $dataEdit : $oldInput;
 
 // G.2: Ubah kolom minat menjadi larik topik untuk prefill checkbox.
 $minatTersimpan = $nilaiForm['minat'] ?? [];

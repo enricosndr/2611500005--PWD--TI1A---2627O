@@ -212,3 +212,7 @@ Sebelum formulir Kontak, `form_errors` ditampilkan lebih dahulu; jika tidak ada 
 ### I.2. Pengambilan nilai masukan dari session
 
 `$oldInput` dan `$hasOldInput` dibaca sebelum `unset($_SESSION['old_input'])`; seluruh nilai sementara dihapus setelah dibaca. Pemeriksaan urutan kode: sesuai.
+
+### I.3. Penentuan sumber nilai formulir
+
+`$nilaiForm` memakai data database jika record ditemukan dan tidak ada old input; jika ada masukan sebelumnya, nilai session diprioritaskan. Pemilihan checkbox minat menggunakan nilai yang sama melalui `$minatForm`. Uji pemulihan semua elemen dilakukan pada I.4.
