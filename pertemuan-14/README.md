@@ -58,3 +58,11 @@ Pekerjaan dilakukan pada salinan di `pertemuan-14/`. Direktori sumber `pertemuan
 
 Alur yang diterapkan: formulir edit mengirim POST dengan aksi dan ID; peladen memeriksa metode, aksi, serta primary key; data delapan atribut dinormalisasi dan divalidasi; record diperiksa dengan SELECT berparameter; UPDATE satu tabel dijalankan dengan MySQLi Prepared Statement; hasil disimpan sebagai flash message; redirect mempertahankan ID dan masukan jika gagal; READ memastikan perubahan hanya mengenai record yang dipilih. Alur ini telah ditinjau sebagai dasar implementasi.
 
+### D.1. Pemeriksaan struktur formulir edit
+
+- Berkas: `index.php`; elemen: `#contactForm`; metode: POST.
+- GET tanpa ID menampilkan formulir tambah dengan tombol Kirim/Batal.
+- GET `?id=3` menampilkan nilai record `Uji P12 Final`; kontrol edit pada baseline P13 masih `readonly`/`disabled` dan belum memiliki tombol Simpan Perubahan.
+- Baseline ini tidak memakai `onsubmit="return false;"`; pengiriman edit dibatasi oleh guard HTTP 405 di PHP. Tahap berikutnya menghapus guard tersebut dan mengaktifkan pengiriman POST untuk P14.
+- Pemeriksaan: selesai.
+
