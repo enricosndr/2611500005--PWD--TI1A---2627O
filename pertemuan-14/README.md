@@ -155,3 +155,11 @@ Larik `$oldInput` memuat delapan nilai formulir yang telah dinormalisasi: nama, 
 - `$idUpdate` diikat sebagai integer; hasil diperiksa sebagai satu record, hasil query dibebaskan, dan statement ditutup.
 - Pemeriksaan kode dan `php -l pertemuan-14/index.php`: lulus. Penanganan hasil tidak ditemukan ditambahkan pada G.2.
 
+### G.2. Penyusunan kueri UPDATE
+
+- Jika ID tidak menunjuk satu record, aplikasi menyimpan pesan kesalahan dan seluruh `$oldInput`.
+- Jika record ditemukan, `$minat` dibentuk dengan `implode(', ', $minatValid)` sebelum kueri digunakan.
+- `$sqlUpdate` hanya memperbarui delapan kolom kontak pada tabel NIM ini dan memakai `WHERE id = ?`.
+- Uji POST valid untuk ID 999999 menghasilkan HTTP 302, pesan record tidak tersedia dan nilai masukan tampil setelah redirect; jumlah record tetap 4.
+- Kueri telah diperiksa; persiapan statement ditambahkan pada G.3.
+
