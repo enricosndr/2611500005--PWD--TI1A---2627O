@@ -204,7 +204,6 @@ Sebelum formulir Kontak, `form_errors` ditampilkan lebih dahulu; jika tidak ada 
 - `blokir_form` diambil sebagai boolean sebelum session dihapus; variabel tetap tersedia setelah penghapusan.
 - Uji aksi invalid: flash error tampil pada GET pertama setelah redirect dan tidak berulang pada GET kedua; `php -l pertemuan-14/index.php` lulus.
 
-
 ### I.1. Penyimpanan nilai masukan saat gagal
 
 `old_input` disimpan saat validasi gagal, record tidak ditemukan/tidak dapat diperiksa, statement UPDATE gagal disiapkan, atau eksekusi gagal. Uji validasi dan ID tidak ditemukan menampilkan kembali nama yang dikirim setelah redirect; pemeriksaan kode: selesai.
@@ -216,3 +215,8 @@ Sebelum formulir Kontak, `form_errors` ditampilkan lebih dahulu; jika tidak ada 
 ### I.3. Penentuan sumber nilai formulir
 
 `$nilaiForm` memakai data database jika record ditemukan dan tidak ada old input; jika ada masukan sebelumnya, nilai session diprioritaskan. Pemilihan checkbox minat menggunakan nilai yang sama melalui `$minatForm`. Uji pemulihan semua elemen dilakukan pada I.4.
+
+### I.4. Pemulihan semua elemen formulir
+
+Uji edit ID 3 dengan semester `0` menghasilkan redirect kembali ke ID 3. GET berikutnya memulihkan nama, email, semester, tanggal, radio jenis pesan, checkbox minat, program studi, dan pesan sesuai POST terakhir. Semua 8 pemeriksaan lulus; validasi gagal sehingga record tidak berubah.
+
