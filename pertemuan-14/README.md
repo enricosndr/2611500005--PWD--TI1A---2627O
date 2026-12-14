@@ -186,3 +186,7 @@ Kueri dijalankan hanya setelah binding berhasil. Keberhasilan menyimpan pesan st
 
 POST kontak berakhir dengan `header('Location: ...')` lalu `exit`; setelah redirect, peramban memuat halaman dengan GET sehingga refresh tidak mengirim ulang POST. CREATE dan form aktivitas P13 tetap memakai PRG. Pemeriksaan struktur: selesai.
 
+### H.2. Tujuan redirect berdasarkan hasil UPDATE
+
+`$updateGagal` memeriksa aksi UPDATE dan adanya daftar error. Kegagalan kembali ke `index.php?id={id}#contact`; sukses dan CREATE kembali ke `index.php#contact`. Uji ID 3 dengan semester tidak valid diarahkan kembali ke `index.php?id=3#contact`; database tidak berubah.
+

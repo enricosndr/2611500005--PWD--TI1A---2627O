@@ -407,8 +407,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
-    // P12: Post-Redirect-Get mencegah pengiriman POST berulang saat halaman dimuat ulang.
-    header('Location: index.php#contact');
+    // P14: PRG mempertahankan konteks edit apabila UPDATE gagal.
+    $pesanErrorSession = $_SESSION['form_errors'] ?? null;
+    $updateGagal = $aksiForm === 'update'
+        && is_array($pesanErrorSession)
+        && count($pesanErrorSession) > 0;
+    $tujuan = $updateGagal
+        ? 'index.php?id=' . $idUpdate . '#contact'
+        : 'index.php#contact';
+    header('Location: ' . $tujuan);
     exit;
 }
 
