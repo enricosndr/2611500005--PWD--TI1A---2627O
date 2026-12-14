@@ -54,3 +54,7 @@ Pekerjaan dilakukan pada salinan di `pertemuan-14/`. Direktori sumber `pertemuan
 - Database berisi 4 record dengan ID 1, 2, 3, dan 4. ID 3 (`Uji P12 Final`) dipilih sebagai record uji P14 agar data profil ID 1 dan record pengguna ID 4 tidak disentuh.
 - Status pemeriksaan: berhasil.
 
+### C. Alur validasi dan penyimpanan UPDATE
+
+Alur yang diterapkan: formulir edit mengirim POST dengan aksi dan ID; peladen memeriksa metode, aksi, serta primary key; data delapan atribut dinormalisasi dan divalidasi; record diperiksa dengan SELECT berparameter; UPDATE satu tabel dijalankan dengan MySQLi Prepared Statement; hasil disimpan sebagai flash message; redirect mempertahankan ID dan masukan jika gagal; READ memastikan perubahan hanya mengenai record yang dipilih. Alur ini telah ditinjau sebagai dasar implementasi.
+
