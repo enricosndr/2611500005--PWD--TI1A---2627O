@@ -118,3 +118,10 @@ Alur yang diterapkan: formulir edit mengirim POST dengan aksi dan ID; peladen me
 - `php -l pertemuan-14/index.php` lulus; uji aksi tidak valid dan ID tidak valid sama-sama tidak mengubah database.
 - Status pemeriksaan: selesai.
 
+### F.1. Pengambilan data masukan formulir
+
+- Tujuh masukan teks (`nama`, `email`, `semester`, `tanggal`, `jenis_pesan`, `prodi`, `pesan`) diterima hanya jika berupa string, lalu di-`trim()`.
+- `minat` diperiksa sebagai array; hanya pilihan `HTML` dan `CSS` yang diterima, nilai lainnya ditolak.
+- Kode tetap menggunakan satu blok POST kontak untuk CREATE dan UPDATE.
+- `php -l pertemuan-14/index.php`: lulus. Status pemeriksaan: selesai.
+

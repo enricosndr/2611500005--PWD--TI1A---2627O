@@ -212,14 +212,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
-    // P12: Normalisasi data formulir.
-    $nama = normalizeFormText($_POST['nama'] ?? null);
-    $email = normalizeFormText($_POST['email'] ?? null);
-    $semesterForm = normalizeFormText($_POST['semester'] ?? null);
-    $tanggal = normalizeFormText($_POST['tanggal'] ?? null);
-    $jenisPesan = normalizeFormText($_POST['jenis_pesan'] ?? null);
-    $prodi = normalizeFormText($_POST['prodi'] ?? null);
-    $pesan = normalizeFormText($_POST['pesan'] ?? null);
+    // P14: Mengambil data teks dari formulir secara aman.
+    $nama = is_string($_POST['nama'] ?? null) ? trim($_POST['nama']) : '';
+    $email = is_string($_POST['email'] ?? null) ? trim($_POST['email']) : '';
+    $semesterForm = is_string($_POST['semester'] ?? null) ? trim($_POST['semester']) : '';
+    $tanggal = is_string($_POST['tanggal'] ?? null) ? trim($_POST['tanggal']) : '';
+    $jenisPesan = is_string($_POST['jenis_pesan'] ?? null) ? trim($_POST['jenis_pesan']) : '';
+    $prodi = is_string($_POST['prodi'] ?? null) ? trim($_POST['prodi']) : '';
+    $pesan = is_string($_POST['pesan'] ?? null) ? trim($_POST['pesan']) : '';
 
     $errors = [];
     $minatInput = $_POST['minat'] ?? [];
