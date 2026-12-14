@@ -37,3 +37,12 @@ Pekerjaan dilakukan pada salinan di `pertemuan-14/`. Direktori sumber `pertemuan
 - Pemeriksaan dilakukan hanya melalui GET; tidak membuat record atau mengirim perubahan dari P13.
 - Status pemeriksaan: berhasil.
 
+### B.2. Salinan proyek dan lingkungan P14
+
+- Lokasi proyek: `C:/laragon/www/www/PWD/2627o/ti1a/2611500005 - PWD- TI1A - 2627O/pertemuan-14/`.
+- Berkas aplikasi, berkas CSS/JavaScript, dan `img/foto-profil.jpg` disalin dari P13; README dan ekspor P13 tidak disalin.
+- Apache dan MySQL aktif. GET aplikasi P14 pada localhost merespons HTTP 200, menampilkan formulir tambah, dan membaca data kontak.
+- `db_pwd_2611500005.sql` dibuat dari database aktual yang berisi 4 record; ekspor akan diperbarui kembali setelah uji UPDATE akhir.
+- `php -l pertemuan-14/index.php`: tidak ada kesalahan sintaks pada salinan baseline.
+- Status pemeriksaan: berhasil.
+
